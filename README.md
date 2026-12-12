@@ -46,14 +46,18 @@ Quando os arquivos forem adicionados, esta seção deve exibir as imagens direta
 
 ## 👥 Equipe
 
-**Organização:** [Lab-Tecnico-Etec](https://github.com/Lab-Tecnico-Etec)
+**Organização responsável:** [Lab Técnico ETEC](https://github.com/Lab-Tecnico-Etec)
 
-**Integrantes:** a relação nominal ainda não foi inserida porque a página pública da organização não expõe membros. A associação de membros pode ser privada. Para publicar os nomes corretamente, é necessário obter a lista oficial de membros da organização com um proprietário e confirmar quem participou deste projeto.
+A equipe apresentada neste projeto corresponde aos **integrantes da organização Lab-Tecnico-Etec**, conforme a definição do projeto — não somente às pessoas que fizeram commits neste repositório.
+
+### Integrantes
+
+A relação nominal completa ainda não pôde ser recuperada: a listagem pública do GitHub não exibe os membros cuja associação à organização é privada, e a integração disponível não fornece a lista privada de pessoas da organização. Por isso, não seria correto publicar nomes inferidos a partir do histórico de commits.
 
 - [Página da organização](https://github.com/Lab-Tecnico-Etec)
-- [Membros visíveis publicamente](https://github.com/orgs/Lab-Tecnico-Etec/people)
+- [Página de pessoas/membros da organização](https://github.com/orgs/Lab-Tecnico-Etec/people)
 
-> Não serão atribuídos nomes por suposição nem confundidos autores de commits com a lista oficial de integrantes. Assim que a relação oficial for disponibilizada, esta seção deverá apresentar os nomes e, se desejado, os respectivos perfis GitHub.
+**Apresentação da equipe:** assim que a relação de membros da organização estiver disponível, os nomes serão exibidos aqui em uma seção própria, com links para os perfis públicos quando existirem. A galeria de fotos da equipe/projeto também será inserida nesta página usando exclusivamente as imagens originais da equipe.
 
 ## 🧩 Arquitetura do sistema
 
