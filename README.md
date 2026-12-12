@@ -30,21 +30,13 @@ O objetivo é demonstrar, em uma montagem física, como sensores, lógica embarc
 
 ## 📸 Demonstração e galeria
 
-> **Galeria aguardando publicação dos arquivos originais.** As sete fotografias e o vídeo recebidos da equipe foram inventariados, mas ainda não estão armazenados no GitHub. Não inserimos imagens quebradas nem imagens ilustrativas que possam ser confundidas com o protótipo real.
+A galeria abaixo é atualizada automaticamente pelo script de publicação. As imagens são exibidas diretamente no README e os vídeos ficam disponíveis para abrir no GitHub.
 
-| Evidência prevista | Conteúdo |
-|---|---|
-| Foto 01–02 | Vistas frontais da maquete da estufa |
-| Foto 03 | Vista superior/lateral da maquete e da eletrônica |
-| Foto 04 | Visão geral do protótipo na bancada |
-| Foto 05 | Vista interna da maquete e do cultivo representado |
-| Foto 06–07 | Detalhes da protoboard, Arduino UNO, jumpers e componentes |
-| Vídeo original | Registro em vídeo recebido da equipe |
-| Vídeo sem áudio | Cópia preparada para apresentação |
+<!-- GALERIA-ESTUFA-INICIO -->
+*As fotos e os vídeos serão exibidos aqui assim que o script de publicação for executado.*
+<!-- GALERIA-ESTUFA-FIM -->
 
-**Pastas de publicação:** [fotografias](evidencias/fotos/) · [vídeos](evidencias/videos/) · [inventário completo](docs/inventario-midias.md).
-
-Quando os arquivos forem adicionados, esta seção deve exibir as imagens diretamente com Markdown, por exemplo: `![Vista geral da estufa](evidencias/fotos/nome-original.jpg)`. Os nomes originais dos arquivos devem ser preservados.
+**Pastas de evidências:** [fotografias](evidencias/fotos/) · [vídeos](evidencias/videos/) · [inventário completo](docs/inventario-midias.md).
 
 ## 👥 Equipe
 
