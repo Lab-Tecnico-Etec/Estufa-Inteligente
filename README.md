@@ -4,15 +4,39 @@ Projeto educacional baseado em Arduino UNO para monitoramento ambiental e irriga
 
 > **Status:** protótipo funcional conforme relato da equipe. A documentação técnica está em consolidação; resultados numéricos e validação elétrica detalhada permanecem pendentes.
 
-## Estrutura
+## Código-fonte
 
-- [Firmware Arduino](firmware/estufa_inteligente.ino)
+O código do Arduino está disponível em:
+
+- **[Abrir firmware completo — estufa_inteligente.ino](firmware/estufa_inteligente.ino)**
+
+O firmware utiliza a biblioteca `DHT.h` e implementa leitura do sensor de solo, monitoramento DHT11, acionamento do relé, LEDs, buzzer e proteções de tempo.
+
+## Equipe e organização
+
+O projeto está hospedado na organização **Lab-Tecnico-Etec**.
+
+- [Abrir a página da organização](https://github.com/Lab-Tecnico-Etec)
+- [Consultar os integrantes/membros da organização no GitHub](https://github.com/orgs/Lab-Tecnico-Etec/people)
+
+**Observação:** a lista nominal da equipe ainda não foi inserida neste README. Para evitar atribuir participação incorretamente, os nomes devem ser copiados da relação oficial de membros da organização e confirmados pela equipe responsável pelo projeto.
+
+## Fotos e vídeos do protótipo
+
+**As mídias originais ainda não estão publicadas neste repositório.** Os arquivos foram inventariados, mas precisam ser enviados para que apareçam aqui.
+
+Pastas planejadas:
+- `evidencias/fotos/` — 7 fotografias originais.
+- `evidencias/videos/` — vídeo original e cópia sem áudio.
+
+Consulte o [inventário de mídias](docs/inventario-midias.md) e a [Issue #1 — completar publicação das evidências](https://github.com/Lab-Tecnico-Etec/Estufa-Inteligente/issues/1).
+
+## Documentação técnica
+
 - [Mapeamento e esquema-base do hardware](docs/hardware-base.md)
 - [Esquema lógico em SVG](docs/esquema-logico-hardware.svg)
 - [Inventário de mídias](docs/inventario-midias.md)
 - [Relatório de validação funcional](docs/relatorio-validacao.md)
-- `evidencias/fotos/`: fotografias originais (publicação pendente)
-- `evidencias/videos/`: vídeo original e cópia sem áudio (publicação pendente)
 
 ## Hardware identificado no firmware
 
@@ -55,6 +79,6 @@ A equipe informou que o projeto funcionou perfeitamente. Esse registro represent
 
 Não use o esquema lógico como instrução definitiva de montagem elétrica. Tensão/corrente da bomba, fonte, bornes do relé, alimentação e proteções precisam ser confirmados antes de reproduzir a montagem.
 
-## Organização
+## Organização do repositório
 
-Este repositório é o espaço independente do projeto Estufa Inteligente na organização Lab-Tecnico-Etec. O material anteriormente registrado em `lab-central` será mantido até a migração e conferência integral.
+Este é o repositório independente do projeto Estufa Inteligente na organização Lab-Tecnico-Etec. O material anteriormente registrado em `lab-central` será mantido até a migração e conferência integral.
