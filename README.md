@@ -1,86 +1,212 @@
-# Estufa Inteligente — Sistema Automático de Irrigação
+<div align="center">
 
-Projeto educacional baseado em Arduino UNO para monitoramento ambiental e irrigação automática.
+# 🌱 Estufa Inteligente
 
-> **Status:** protótipo funcional conforme relato da equipe. A documentação técnica está em consolidação; resultados numéricos e validação elétrica detalhada permanecem pendentes.
+### Sistema automatizado de monitoramento e irrigação com Arduino UNO
 
-## Código-fonte
+**Projeto educacional · Lab Técnico ETEC · 2026**
 
-O código do Arduino está disponível em:
+[Visão geral](#-sobre-o-projeto) · [Demonstração](#-demonstração-e-galeria) · [Equipe](#-equipe) · [Hardware](#-hardware-e-ligações) · [Funcionamento](#-como-funciona) · [Firmware](#-código-fonte) · [Documentação](#-documentação)
 
-- **[Abrir firmware completo — estufa_inteligente.ino](firmware/estufa_inteligente.ino)**
+</div>
 
-O firmware utiliza a biblioteca `DHT.h` e implementa leitura do sensor de solo, monitoramento DHT11, acionamento do relé, LEDs, buzzer e proteções de tempo.
+---
 
-## Equipe e organização
+> **Estado do projeto:** protótipo montado e funcionamento relatado como satisfatório pela equipe. A documentação técnica está publicada; a galeria de fotos/vídeo e a relação nominal dos integrantes ainda precisam ser incorporadas para esta página funcionar como vitrine completa.
 
-O projeto está hospedado na organização **Lab-Tecnico-Etec**.
+## 🌿 Sobre o projeto
 
-- [Abrir a página da organização](https://github.com/Lab-Tecnico-Etec)
-- [Consultar os integrantes/membros da organização no GitHub](https://github.com/orgs/Lab-Tecnico-Etec/people)
+A **Estufa Inteligente** é um protótipo de automação desenvolvido com Arduino UNO para acompanhar condições ambientais e controlar a irrigação de forma automática. O sistema lê a umidade do solo, monitora temperatura e umidade do ar com o DHT11 e aciona uma bomba por meio de um módulo relé conforme limites configurados no firmware.
 
-**Observação:** a página pública da organização informa que não há membros públicos visíveis. Isso pode ocorrer porque os membros mantêm a associação privada; a integração disponível não consegue consultar essa lista privada. Para publicar os nomes corretamente, um proprietário deve exportar a relação de membros (CSV/JSON) pela interface do GitHub e confirmar quem participou diretamente deste projeto. Não inferir nomes pela autoria de commits.
+O objetivo é demonstrar, em uma montagem física, como sensores, lógica embarcada e atuadores podem trabalhar juntos para automatizar uma tarefa de cultivo.
 
-## Fotos e vídeos do protótipo
+### O que o protótipo reúne
 
-**As mídias originais ainda não estão publicadas neste repositório.** Os arquivos foram inventariados, mas precisam ser enviados para que apareçam aqui.
+- Monitoramento analógico da umidade do solo.
+- Monitoramento de temperatura e umidade do ar.
+- Irrigação automática com limiares de acionamento e desligamento distintos.
+- Sinalização visual e sonora de estados e falhas.
+- Proteção por tempo máximo de acionamento da bomba e intervalo mínimo entre ciclos.
 
-Pastas planejadas:
-- [`evidencias/fotos/`](evidencias/fotos/) — destino das 7 fotografias originais.
-- [`evidencias/videos/`](evidencias/videos/) — destino do vídeo original e da cópia sem áudio.
+## 📸 Demonstração e galeria
 
-Consulte o [inventário de mídias](docs/inventario-midias.md) e a [Issue #1 — completar publicação das evidências](https://github.com/Lab-Tecnico-Etec/Estufa-Inteligente/issues/1).
+> **Galeria aguardando publicação dos arquivos originais.** As sete fotografias e o vídeo recebidos da equipe foram inventariados, mas ainda não estão armazenados no GitHub. Não inserimos imagens quebradas nem imagens ilustrativas que possam ser confundidas com o protótipo real.
 
-## Documentação técnica
+| Evidência prevista | Conteúdo |
+|---|---|
+| Foto 01–02 | Visão geral da maquete/estufa |
+| Foto 03 | Montagem eletrônica e protoboard |
+| Foto 04–07 | Detalhes da montagem e componentes |
+| Vídeo original | Registro em vídeo da demonstração |
+| Vídeo sem áudio | Cópia preparada para apresentação |
 
-- [Mapeamento e esquema-base do hardware](docs/hardware-base.md)
-- [Esquema lógico em SVG](docs/esquema-logico-hardware.svg)
-- [Inventário de mídias](docs/inventario-midias.md)
-- [Relatório de validação funcional](docs/relatorio-validacao.md)
-- [Revisão estática do firmware e matriz de testes](docs/revisao-firmware.md)
-- [Estado atual e pendências do projeto](docs/estado-atual.md)
+**Pastas de publicação:** [fotografias](evidencias/fotos/) · [vídeos](evidencias/videos/) · [inventário completo](docs/inventario-midias.md).
 
-## Hardware identificado no firmware
+Quando os arquivos forem adicionados, esta seção deve exibir as imagens diretamente com Markdown, por exemplo: `![Vista geral da estufa](evidencias/fotos/nome-original.jpg)`. Os nomes originais dos arquivos devem ser preservados.
 
-| Componente | Pino |
-|---|---:|
-| Sensor de umidade do solo | A0 |
-| DHT11 | D2 |
-| Buzzer | D4 |
-| LED verde | D5 |
-| LED vermelho | D6 |
-| Módulo relé | D7 |
+## 👥 Equipe
 
-O esquema disponível é lógico e preliminar. Não substitui o diagrama elétrico validado da montagem física.
+**Organização:** [Lab-Tecnico-Etec](https://github.com/Lab-Tecnico-Etec)
 
-## Funcionamento programado
+**Integrantes:** a relação nominal ainda não foi inserida porque a página pública da organização não expõe membros. A associação de membros pode ser privada. Para publicar os nomes corretamente, é necessário obter a lista oficial de membros da organização com um proprietário e confirmar quem participou deste projeto.
 
-- Leitura do solo a cada 2.000 ms, com média de 10 amostras.
-- Calibração: 800 = seco; 350 = úmido.
-- Início da irrigação em umidade calculada menor ou igual a 30%.
-- Desligamento ao atingir 60% ou mais.
-- Tempo máximo da bomba: 30.000 ms.
-- Intervalo de segurança após desligamento: 60.000 ms.
-- Relé ativo em LOW.
-- Detecção de falhas no sensor de solo e no DHT11, com sinalização por LEDs e buzzer.
+- [Página da organização](https://github.com/Lab-Tecnico-Etec)
+- [Membros visíveis publicamente](https://github.com/orgs/Lab-Tecnico-Etec/people)
 
-## Requisitos
+> Não serão atribuídos nomes por suposição nem confundidos autores de commits com a lista oficial de integrantes. Assim que a relação oficial for disponibilizada, esta seção deverá apresentar os nomes e, se desejado, os respectivos perfis GitHub.
+
+## 🧩 Arquitetura do sistema
+
+O fluxo funcional previsto é:
+
+```text
+Sensor de umidade do solo ─┐
+                           ├─> Arduino UNO ──> Módulo relé ──> Bomba de irrigação
+Sensor DHT11 ──────────────┘        │
+                                    ├─> LED verde
+                                    ├─> LED vermelho
+                                    └─> Buzzer
+```
+
+### Esquema lógico
+
+![Esquema lógico do hardware](docs/esquema-logico-hardware.svg)
+
+[Abrir esquema lógico em tamanho original](docs/esquema-logico-hardware.svg) · [Descrição da base de hardware](docs/hardware-base.md)
+
+> O desenho é um esquema lógico preliminar derivado do firmware. Não é um diagrama elétrico validado e não deve ser usado isoladamente para reproduzir a ligação física.
+
+## 🔌 Hardware e ligações
+
+| Componente | Pino Arduino UNO | Função |
+|---|---:|---|
+| Sensor de umidade do solo | A0 | Leitura analógica do solo |
+| DHT11 | D2 | Temperatura e umidade do ar |
+| Buzzer | D4 | Sinalização sonora |
+| LED verde | D5 | Sinalização de estado |
+| LED vermelho | D6 | Sinalização de alerta/falha |
+| Módulo relé | D7 | Controle da bomba |
+
+### Componentes identificados
 
 - Arduino UNO.
 - Sensor analógico de umidade do solo.
-- DHT11.
-- Módulo relé compatível com a carga utilizada.
-- Buzzer e dois LEDs.
-- Biblioteca Arduino compatível com `DHT.h`.
+- Sensor DHT11.
+- Módulo relé (acionamento ativo em LOW no firmware).
+- Buzzer.
+- LED verde e LED vermelho.
+- Bomba e alimentação compatíveis com a montagem física.
 
-## Validação
+**Atenção:** tensão/corrente da bomba, fonte externa, modelo exato dos módulos, bornes, conexões e proteções elétricas ainda precisam ser confirmados na montagem. Não energize a bomba com base apenas nesta tabela ou no esquema lógico.
 
-A equipe informou que o projeto funcionou perfeitamente. Esse registro representa o relato recebido, não uma certificação nem uma validação quantitativa independente. Não foram fornecidos dados de médias, leituras ambientais ou duração real dos ciclos; nenhum valor experimental foi estimado.
+## ⚙️ Como funciona
 
-## Segurança
+1. O Arduino realiza uma leitura do sensor de solo a cada **2 segundos**.
+2. Cada leitura de solo é calculada pela média de **10 amostras**, separadas por **10 ms**.
+3. O valor é convertido em percentual usando a calibração configurada: **800 = seco** e **350 = úmido**.
+4. Quando a umidade calculada fica em **30% ou menos**, o firmware pode iniciar a irrigação, desde que as condições de bloqueio estejam liberadas.
+5. A bomba é desligada quando a umidade atinge **60% ou mais**.
+6. O sistema limita o acionamento contínuo da bomba a **30 segundos** e aplica intervalo de segurança de **60 segundos** após o desligamento.
+7. LEDs e buzzer indicam estados e condições de falha.
 
-Não use o esquema lógico como instrução definitiva de montagem elétrica. Tensão/corrente da bomba, fonte, bornes do relé, alimentação e proteções precisam ser confirmados antes de reproduzir a montagem.
+### Parâmetros configurados
 
-## Organização do repositório
+| Parâmetro | Valor |
+|---|---:|
+| Intervalo entre leituras | 2.000 ms |
+| Amostras por média | 10 |
+| Intervalo entre amostras | 10 ms |
+| Calibração — seco | 800 |
+| Calibração — úmido | 350 |
+| Limiar de início | ≤ 30% |
+| Limiar de parada | ≥ 60% |
+| Tempo máximo da bomba | 30.000 ms |
+| Intervalo de segurança | 60.000 ms |
+| Relé | Ativo em LOW |
+| Falha do sensor de solo | Média ≤ 5 ou ≥ 1018 |
+| Falha DHT11 | Temperatura ou umidade inválida (NaN) |
 
-Este é o repositório independente do projeto Estufa Inteligente na organização Lab-Tecnico-Etec. O material anteriormente registrado em `lab-central` será mantido até a migração e conferência integral.
+Os percentuais dependem da calibração e das condições do sensor/solo utilizados. Não representam uma escala universal de umidade.
+
+## 💻 Código-fonte
+
+O firmware completo está disponível no repositório:
+
+**[Abrir firmware Arduino — estufa_inteligente.ino](firmware/estufa_inteligente.ino)**
+
+- Plataforma: Arduino UNO.
+- Linguagem: C++ para Arduino.
+- Biblioteca externa utilizada: `DHT.h`.
+
+### Como abrir
+
+1. Instale a Arduino IDE.
+2. Instale uma biblioteca compatível que forneça `DHT.h).
+3. Abra `firmware/estufa_inteligente.ino`.
+4. Selecione a placa Arduino UNO e a porta correta.
+5. Confira a montagem elétrica e as tensões antes de energizar qualquer atuador.
+
+## 🧪 Testes e validação
+
+A equipe relatou que o protótipo funcionou perfeitamente. Esse é um relato da equipe, não uma certificação nem uma validação independente.
+
+Ainda não foram publicados resultados numéricos rastreáveis de leituras, ciclos de irrigação ou ensaios ambientais. A [matriz de testes](docs/revisao-firmware.md#matriz-de-testes-recomendada) lista os cenários que precisam ser verificados e registrados.
+
+### Pontos de atenção identificados na revisão do código
+
+- O alarme de tempo máximo da bomba permanece ativo até reinicialização do Arduino.
+- A falha do DHT11 sinaliza uma condição anormal, mas não bloqueia por si só a irrigação.
+- A porcentagem do solo ainda pode ser impressa mesmo quando a leitura é classificada como inválida.
+- Os valores de calibração 800/350 precisam ser documentados com medições da montagem real.
+
+Esses pontos estão documentados para decisão da equipe; o firmware original foi preservado sem alteração funcional nesta revisão.
+
+## 📚 Documentação e arquivos do projeto
+
+| Documento | Conteúdo |
+|---|---|
+| [Hardware base](docs/hardware-base.md) | Componentes e mapeamento de hardware |
+| [Esquema lógico SVG](docs/esquema-logico-hardware.svg) | Representação visual preliminar do sistema |
+| [Revisão do firmware](docs/revisao-firmware.md) | Análise estática, pontos de atenção e matriz de testes |
+| [Relatório de validação](docs/relatorio-validacao.md) | Estado das evidências e validação |
+| [Inventário de mídias](docs/inventario-midias.md) | Relação dos arquivos de foto e vídeo recebidos |
+| [Estado atual](docs/estado-atual.md) | Entregas, limitações e próximas etapas |
+| [Issue de consolidação](https://github.com/Lab-Tecnico-Etec/Estufa-Inteligente/issues/1) | Acompanhamento das pendências |
+
+## 🔐 Segurança e limitações
+
+- Confirme a tensão e a corrente nominais da bomba e a capacidade dos contatos do relé.
+- Utilize fonte adequada à bomba; não presuma que o pino do Arduino pode alimentá-la.
+- Confira isolamento, polaridade, conexões e proteção contra umidade.
+- Não manipule circuitos energizados ou próximos de água.
+- O esquema lógico não substitui um diagrama elétrico revisado por pessoa qualificada.
+- A calibração deve ser refeita para o sensor e o substrato da montagem real.
+
+## 🗺️ Organização do repositório
+
+```text
+Estufa-Inteligente/
+├── README.md
+├── firmware/
+│   └── estufa_inteligente.ino
+├── docs/
+│   ├── esquema-logico-hardware.svg
+│   ├── hardware-base.md
+│   ├── inventario-midias.md
+│   ├── relatorio-validacao.md
+│   ├── revisao-firmware.md
+│   └── estado-atual.md
+└── evidencias/
+    ├── fotos/
+    └── videos/
+```
+
+---
+
+<div align="center">
+
+**Estufa Inteligente · Lab-Tecnico-Etec · 2026**
+
+Projeto educacional de automação, sensores e sistemas embarcados.
+
+</div>
