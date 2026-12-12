@@ -12,7 +12,7 @@
 
 ---
 
-> **Estado do projeto:** protótipo montado e funcionamento relatado como satisfatório pela equipe. A documentação técnica está publicada; a galeria de fotos/vídeo e a relação nominal dos integrantes ainda precisam ser incorporadas para esta página funcionar como vitrine completa.
+> **Estado do projeto:** protótipo montado e funcionamento relatado como satisfatório pela equipe. A documentação técnica e a relação nominal dos cinco integrantes estão publicadas. A galeria de fotos e vídeo permanece pendente de publicação dos arquivos binários.
 
 ## 🌿 Sobre o projeto
 
