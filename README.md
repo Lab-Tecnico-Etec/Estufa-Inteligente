@@ -46,18 +46,19 @@ Quando os arquivos forem adicionados, esta seção deve exibir as imagens direta
 
 ## 👥 Equipe
 
-**Organização responsável:** [Lab Técnico ETEC](https://github.com/Lab-Tecnico-Etec)
+O projeto é desenvolvido pelos integrantes do **Lab Técnico ETEC**. A relação abaixo foi conferida no cadastro institucional da equipe mantido no repositório central da organização.
 
-A equipe apresentada neste projeto corresponde aos **integrantes da organização Lab-Tecnico-Etec**, conforme a definição do projeto — não somente às pessoas que fizeram commits neste repositório.
+| Integrante | GitHub |
+|---|---|
+| **Luca Toniolo** | [@Lvc4br](https://github.com/Lvc4br) |
+| **Fred** | [@Csx-Santosz](https://github.com/Csx-Santosz) |
+| **Bianca** | [@Bianca2804](https://github.com/Bianca2804) |
+| **Arthur** | [@Chiizo-quent](https://github.com/Chiizo-quent) |
+| **Higor** | [@higormonteiro500-lab](https://github.com/higormonteiro500-lab) |
 
-### Integrantes
+**Cadastro institucional:** [Equipe do Lab Técnico ETEC](https://github.com/Lab-Tecnico-Etec/lab-central/blob/main/equipe/README.md).
 
-A relação nominal completa ainda não pôde ser recuperada: a listagem pública do GitHub não exibe os membros cuja associação à organização é privada, e a integração disponível não fornece a lista privada de pessoas da organização. Por isso, não seria correto publicar nomes inferidos a partir do histórico de commits.
-
-- [Página da organização](https://github.com/Lab-Tecnico-Etec)
-- [Página de pessoas/membros da organização](https://github.com/orgs/Lab-Tecnico-Etec/people)
-
-**Apresentação da equipe:** assim que a relação de membros da organização estiver disponível, os nomes serão exibidos aqui em uma seção própria, com links para os perfis públicos quando existirem. A galeria de fotos da equipe/projeto também será inserida nesta página usando exclusivamente as imagens originais da equipe.
+As responsabilidades individuais neste projeto não foram discriminadas; por isso, a página apresenta a composição oficial da equipe sem atribuir tarefas individuais não confirmadas.
 
 ## 🧩 Arquitetura do sistema
 
