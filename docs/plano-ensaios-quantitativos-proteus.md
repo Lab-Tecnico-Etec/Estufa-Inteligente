@@ -26,6 +26,18 @@
 
 A porcentagem é calculada por interpolação entre 800 (seco) e 350 (úmido), limitada entre 0 e 100%.
 
+### Limiares ADC derivados da função `map()` do Arduino
+
+Como o firmware usa divisão inteira em `map()` e depois `constrain()`, os pontos efetivos de transição não são simplesmente 30% e 60% contínuos:
+
+| Condição no código | Faixa ADC média que a alcança | Observação |
+|---|---:|---|
+| Umidade calculada <= 30% | 661 a 800 | Pode iniciar irrigação se não houver falha nem bloqueio. |
+| Umidade calculada >= 60% | 0 a 530 | Pode desligar a irrigação se o motor estiver ligado e a leitura for válida. |
+| Faixa intermediária | 531 a 660 | Mantém o estado anterior da bomba (histerese). |
+
+Essas faixas são cálculo estático a partir dos parâmetros e da aritmética inteira do firmware; não são medições do sensor físico. Valores inválidos (<=5 ou >=1018) continuam sendo tratados pela lógica de falha antes da decisão da bomba.
+
 ## 2. Instrumentos e preparação necessários
 
 - Protótipo montado com Arduino UNO, sensor de solo, DHT11, módulo de relé e bomba (ou carga de teste segura).
