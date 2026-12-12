@@ -169,6 +169,7 @@ Ainda não foram publicados resultados numéricos rastreáveis de leituras, cicl
 Esses pontos estão documentados para decisão da equipe; o firmware original foi preservado sem alteração funcional nesta revisão.
 
 ## 📚 Documentação e arquivos do projeto
+- [Script PowerShell para publicar as 7 fotos e 2 vídeos](scripts/publicar-midias.ps1) — valida o conteúdo do ZIP, copia os arquivos para as pastas de evidências, cria commit e envia para `main`.
 - [Plano de ensaios quantitativos e simulação Proteus](docs/plano-ensaios-quantitativos-proteus.md) — protocolo, matriz T01–T12 e folha de medições; execução ainda pendente.
 
 | Documento | Conteúdo |
