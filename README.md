@@ -38,6 +38,7 @@ Consulte o [inventário de mídias](docs/inventario-midias.md) e a [Issue #1 —
 - [Inventário de mídias](docs/inventario-midias.md)
 - [Relatório de validação funcional](docs/relatorio-validacao.md)
 - [Revisão estática do firmware e matriz de testes](docs/revisao-firmware.md)
+- [Estado atual e pendências do projeto](docs/estado-atual.md)
 
 ## Hardware identificado no firmware
 
