@@ -2,75 +2,69 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$ZipPath
 )
-
 $ErrorActionPreference = "Stop"
 $Repository = "Lab-Tecnico-Etec/Estufa-Inteligente"
-
-if (-not (Test-Path -LiteralPath $ZipPath -PathType Leaf)) {
-    throw "ZIP não encontrado: $ZipPath"
-}
-
+if (-not (Test-Path -LiteralPath $ZipPath -PathType Leaf)) { throw "ZIP não encontrado: $ZipPath" }
 $Root = (git rev-parse --show-toplevel 2>$null)
-if (-not $Root) {
-    throw "Execute este script dentro de um clone Git do repositório $Repository."
-}
+if (-not $Root) { throw "Execute este script dentro de um clone Git do repositório $Repository." }
 Set-Location $Root
-
 $Remote = git remote get-url origin
-if ($Remote -notmatch "Lab-Tecnico-Etec/Estufa-Inteligente") {
-    throw "O repositório remoto origin não corresponde a $Repository."
-}
-
+if ($Remote -notmatch "Lab-Tecnico-Etec/Estufa-Inteligente") { throw "O repositório remoto origin não corresponde a $Repository." }
 $Branch = git branch --show-current
-if ($Branch -ne "main") {
-    throw "A branch atual é '$Branch'. Troque para main antes de publicar."
-}
-
+if ($Branch -ne "main") { throw "A branch atual é '$Branch'. Troque para main antes de publicar." }
 $Temp = Join-Path ([IO.Path]::GetTempPath()) ("estufa-midias-" + [guid]::NewGuid())
 New-Item -ItemType Directory -Path $Temp | Out-Null
-
 try {
     Expand-Archive -LiteralPath (Resolve-Path $ZipPath) -DestinationPath $Temp
     $Files = Get-ChildItem -LiteralPath $Temp -Recurse -File
-
-    $Photos = @($Files | Where-Object { $_.Extension -match '^\.(jpg|jpeg)$' })
-    $Videos = @($Files | Where-Object { $_.Extension -eq '.mp4' })
-
-    if ($Photos.Count -ne 7) {
-        throw "Esperadas 7 fotos JPEG; encontradas $($Photos.Count). Nada foi publicado."
-    }
-    if ($Videos.Count -ne 2) {
-        throw "Esperados 2 vídeos MP4 (original e sem áudio); encontrados $($Videos.Count). Nada foi publicado."
-    }
-
+    $Photos = @($Files | Where-Object { $_.Extension -match '^\.(jpg|jpeg)$' } | Sort-Object Name)
+    $Videos = @($Files | Where-Object { $_.Extension -eq '.mp4' } | Sort-Object Name)
+    if ($Photos.Count -ne 7) { throw "Esperadas 7 fotos JPEG; encontradas $($Photos.Count). Nada foi publicado." }
+    if ($Videos.Count -ne 2) { throw "Esperados 2 vídeos MP4 (original e sem áudio); encontrados $($Videos.Count). Nada foi publicado." }
     $PhotoDir = Join-Path $Root "evidencias/fotos"
     $VideoDir = Join-Path $Root "evidencias/videos"
     New-Item -ItemType Directory -Force -Path $PhotoDir, $VideoDir | Out-Null
+    foreach ($File in $Photos) { Copy-Item -LiteralPath $File.FullName -Destination (Join-Path $PhotoDir $File.Name) -Force }
+    foreach ($File in $Videos) { Copy-Item -LiteralPath $File.FullName -Destination (Join-Path $VideoDir $File.Name) -Force }
 
+    $Gallery = [System.Collections.Generic.List[string]]::new()
+    $Gallery.Add("### Fotografias do prototipo")
+    $Gallery.Add("")
     foreach ($File in $Photos) {
-        Copy-Item -LiteralPath $File.FullName -Destination (Join-Path $PhotoDir $File.Name) -Force
+        $EncodedName = [uri]::EscapeDataString($File.Name)
+        $RelativePath = "evidencias/fotos/$EncodedName"
+        $Gallery.Add("**$($File.Name)**")
+        $Gallery.Add("")
+        $Gallery.Add("![Foto do prototipo]($RelativePath)")
+        $Gallery.Add("")
     }
+    $Gallery.Add("### Videos de demonstracao")
+    $Gallery.Add("")
     foreach ($File in $Videos) {
-        Copy-Item -LiteralPath $File.FullName -Destination (Join-Path $VideoDir $File.Name) -Force
+        $EncodedName = [uri]::EscapeDataString($File.Name)
+        $RelativePath = "evidencias/videos/$EncodedName"
+        $Gallery.Add("- [Assistir: $($File.Name)]($RelativePath)")
     }
 
-    git add evidencias/fotos evidencias/videos
+    $ReadmePath = Join-Path $Root "README.md"
+    $Readme = Get-Content -LiteralPath $ReadmePath -Raw -Encoding UTF8
+    $Start = "<!-- GALERIA-ESTUFA-INICIO -->"
+    $End = "<!-- GALERIA-ESTUFA-FIM -->"
+    if (-not $Readme.Contains($Start) -or -not $Readme.Contains($End)) { throw "Marcadores da galeria não encontrados no README.md; nenhum commit foi criado." }
+    $GalleryBlock = $Start + [Environment]::NewLine + ($Gallery -join [Environment]::NewLine) + [Environment]::NewLine + $End
+    $Pattern = "(?s)" + [regex]::Escape($Start) + ".*?" + [regex]::Escape($End)
+    $Readme = [regex]::Replace($Readme, $Pattern, [System.Text.RegularExpressions.MatchEvaluator]{ param($m) $GalleryBlock }, 1)
+    Set-Content -LiteralPath $ReadmePath -Value $Readme -Encoding UTF8
+
+    git add README.md evidencias/fotos evidencias/videos
     git diff --cached --quiet
-    if ($LASTEXITCODE -eq 0) {
-        Write-Host "Os arquivos já estão versionados; nenhuma alteração nova para publicar."
-        exit 0
-    }
-
-    git commit -m "evidencias: publicar fotos e videos do prototipo"
+    if ($LASTEXITCODE -eq 0) { Write-Host "As mídias e a galeria já estão publicadas; nenhuma alteração nova."; exit 0 }
+    git commit -m "evidencias: publicar galeria de fotos e videos"
     if ($LASTEXITCODE -ne 0) { throw "Falha ao criar commit." }
-
     git push origin main
     if ($LASTEXITCODE -ne 0) { throw "Falha no push. Verifique autenticação/permissões e tente novamente." }
-
-    Write-Host "Publicação enviada. Confira a árvore da branch main antes de encerrar a issue."
+    Write-Host "Publicação enviada. Confira README.md, evidencias/fotos e evidencias/videos na branch main."
 }
 finally {
-    if (Test-Path -LiteralPath $Temp) {
-        Remove-Item -LiteralPath $Temp -Recurse -Force
-    }
+    if (Test-Path -LiteralPath $Temp) { Remove-Item -LiteralPath $Temp -Recurse -Force }
 }
