@@ -46,7 +46,7 @@ Esses pontos foram documentados sem alterar o comportamento do firmware. A equip
 
 ## Equipe
 
-A referência pública para consultar integrantes é [Lab-Tecnico-Etec — People](https://github.com/orgs/Lab-Tecnico-Etec/people). A lista nominal não foi reproduzida neste relatório porque a consulta disponível não retornou uma relação verificável. Não usar autores de commits como substitutos da lista oficial de membros.
+A página pública [Lab-Tecnico-Etec — People](https://github.com/orgs/Lab-Tecnico-Etec/people) informa que a organização não possui membros públicos visíveis. Isso não prova que não existam membros: a associação pode estar configurada como privada. A integração disponível não tem permissão para consultar a lista completa de membros privados. Um proprietário da organização pode exportar o relatório de membros em CSV/JSON pela interface GitHub e disponibilizar apenas os nomes/usuários que deseja publicar. Não usar autores de commits como substitutos da lista oficial de membros.
 
 ## Limites e integridade das evidências
 
