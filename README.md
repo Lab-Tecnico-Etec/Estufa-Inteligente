@@ -34,10 +34,12 @@ O objetivo é demonstrar, em uma montagem física, como sensores, lógica embarc
 
 | Evidência prevista | Conteúdo |
 |---|---|
-| Foto 01–02 | Visão geral da maquete/estufa |
-| Foto 03 | Montagem eletrônica e protoboard |
-| Foto 04–07 | Detalhes da montagem e componentes |
-| Vídeo original | Registro em vídeo da demonstração |
+| Foto 01–02 | Vistas frontais da maquete da estufa |
+| Foto 03 | Vista superior/lateral da maquete e da eletrônica |
+| Foto 04 | Visão geral do protótipo na bancada |
+| Foto 05 | Vista interna da maquete e do cultivo representado |
+| Foto 06–07 | Detalhes da protoboard, Arduino UNO, jumpers e componentes |
+| Vídeo original | Registro em vídeo recebido da equipe |
 | Vídeo sem áudio | Cópia preparada para apresentação |
 
 **Pastas de publicação:** [fotografias](evidencias/fotos/) · [vídeos](evidencias/videos/) · [inventário completo](docs/inventario-midias.md).
