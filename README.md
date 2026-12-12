@@ -26,8 +26,8 @@ O projeto está hospedado na organização **Lab-Tecnico-Etec**.
 **As mídias originais ainda não estão publicadas neste repositório.** Os arquivos foram inventariados, mas precisam ser enviados para que apareçam aqui.
 
 Pastas planejadas:
-- `evidencias/fotos/` — 7 fotografias originais.
-- `evidencias/videos/` — vídeo original e cópia sem áudio.
+- [`evidencias/fotos/`](evidencias/fotos/) — destino das 7 fotografias originais.
+- [`evidencias/videos/`](evidencias/videos/) — destino do vídeo original e da cópia sem áudio.
 
 Consulte o [inventário de mídias](docs/inventario-midias.md) e a [Issue #1 — completar publicação das evidências](https://github.com/Lab-Tecnico-Etec/Estufa-Inteligente/issues/1).
 
