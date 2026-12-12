@@ -14,7 +14,21 @@ O arquivo `estufa-fotos.zip` contém sete fotografias JPEG e o vídeo original M
 - `WhatsApp Image 2026-12-03 at 21.48.04 (1).jpeg`
 - `WhatsApp Image 2026-12-03 at 21.48.04.jpeg`
 
-### Vídeo
+#### Identificação visual preliminar (ordem dos arquivos)
+
+| Arquivo | O que é possível observar |
+|---|---|
+| `WhatsApp Image 2026-12-03 at 18.39.18 (1).jpeg` | Vista frontal da maquete da estufa. |
+| `WhatsApp Image 2026-12-03 at 18.39.18.jpeg` | Vista frontal mais ampla da estrutura e do cultivo representado. |
+| `WhatsApp Image 2026-12-03 at 18.45.33.jpeg` | Vista superior/lateral da maquete e da montagem eletrônica ao lado. |
+| `WhatsApp Image 2026-12-03 at 21.48.03 (1).jpeg` | Visão geral do protótipo sobre a bancada, com computador ao fundo. |
+| `WhatsApp Image 2026-12-03 at 21.48.03.jpeg` | Vista interna da maquete e dos elementos que representam o cultivo. |
+| `WhatsApp Image 2026-12-03 at 21.48.04 (1).jpeg` | Detalhe da protoboard, jumpers e componentes de sinalização. |
+| `WhatsApp Image 2026-12-03 at 21.48.04.jpeg` | Detalhe da placa Arduino UNO, protoboard e ligações. |
+
+As legendas acima descrevem apenas o conteúdo visual. Não afirmam que uma fotografia específica comprova acionamento da bomba, calibração ou resultado quantitativo.
+
+## Vídeo
 
 - Original: `WhatsApp Video 2026-12-03 at 18.45.33.mp4`
 - Cópia preparada para apresentação: `estufa_video_sem_audio.mp4`
