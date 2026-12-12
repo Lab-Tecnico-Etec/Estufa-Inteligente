@@ -41,6 +41,7 @@ A equipe informou que o projeto funcionou perfeitamente. As fotos e o vídeo doc
 
 - [x] ZIP recebido e conferido (7 fotos + vídeo original).
 - [x] Cópia do vídeo sem áudio preparada e validada.
+- [x] Pastas de destino preparadas em `evidencias/fotos/` e `evidencias/videos/` com instruções de preservação.
 - [ ] Arquivos de mídia binários publicados no repositório GitHub.
 
 A preparação local das mídias não significa que os binários já estejam publicados no GitHub. A publicação será marcada como concluída somente após confirmação do envio dos arquivos ao repositório.
