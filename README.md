@@ -19,7 +19,7 @@ O projeto está hospedado na organização **Lab-Tecnico-Etec**.
 - [Abrir a página da organização](https://github.com/Lab-Tecnico-Etec)
 - [Consultar os integrantes/membros da organização no GitHub](https://github.com/orgs/Lab-Tecnico-Etec/people)
 
-**Observação:** a lista nominal da equipe ainda não foi inserida neste README. Para evitar atribuir participação incorretamente, os nomes devem ser copiados da relação oficial de membros da organização e confirmados pela equipe responsável pelo projeto.
+**Observação:** a página pública da organização informa que não há membros públicos visíveis. Isso pode ocorrer porque os membros mantêm a associação privada; a integração disponível não consegue consultar essa lista privada. Para publicar os nomes corretamente, um proprietário deve exportar a relação de membros (CSV/JSON) pela interface do GitHub e confirmar quem participou diretamente deste projeto. Não inferir nomes pela autoria de commits.
 
 ## Fotos e vídeos do protótipo
 
