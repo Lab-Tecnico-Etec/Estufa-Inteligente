@@ -32,8 +32,8 @@ Como o firmware usa divisão inteira em `map()` e depois `constrain()`, os ponto
 
 | Condição no código | Faixa ADC média que a alcança | Observação |
 |---|---:|---|
-| Umidade calculada <= 30% | 661 a 800 | Pode iniciar irrigação se não houver falha nem bloqueio. |
-| Umidade calculada >= 60% | 0 a 530 | Pode desligar a irrigação se o motor estiver ligado e a leitura for válida. |
+| Umidade calculada <= 30% | 661 a 1017 (leituras válidas) | Pode iniciar irrigação se não houver falha nem bloqueio. |
+| Umidade calculada >= 60% | 6 a 530 (leituras válidas) | Pode desligar a irrigação se o motor estiver ligado e a leitura for válida. |
 | Faixa intermediária | 531 a 660 | Mantém o estado anterior da bomba (histerese). |
 
 Essas faixas são cálculo estático a partir dos parâmetros e da aritmética inteira do firmware; não são medições do sensor físico. Valores inválidos (<=5 ou >=1018) continuam sendo tratados pela lógica de falha antes da decisão da bomba.
