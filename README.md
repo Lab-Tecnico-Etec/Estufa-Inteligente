@@ -141,7 +141,7 @@ O firmware completo está disponível no repositório:
 ### Como abrir
 
 1. Instale a Arduino IDE.
-2. Instale uma biblioteca compatível que forneça `DHT.h).
+2. Instale uma biblioteca compatível que forneça `DHT.h`.
 3. Abra `firmware/estufa_inteligente.ino`.
 4. Selecione a placa Arduino UNO e a porta correta.
 5. Confira a montagem elétrica e as tensões antes de energizar qualquer atuador.
