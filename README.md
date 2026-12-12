@@ -37,6 +37,7 @@ Consulte o [inventário de mídias](docs/inventario-midias.md) e a [Issue #1 —
 - [Esquema lógico em SVG](docs/esquema-logico-hardware.svg)
 - [Inventário de mídias](docs/inventario-midias.md)
 - [Relatório de validação funcional](docs/relatorio-validacao.md)
+- [Revisão estática do firmware e matriz de testes](docs/revisao-firmware.md)
 
 ## Hardware identificado no firmware
 
