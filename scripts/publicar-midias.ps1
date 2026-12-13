@@ -6,6 +6,7 @@ $ErrorActionPreference = "Stop"
 $Repository = "Lab-Tecnico-Etec/Estufa-Inteligente"
 
 if (-not (Test-Path -LiteralPath $ZipPath -PathType Leaf)) { throw "ZIP não encontrado: $ZipPath" }
+$ZipFullPath = (Resolve-Path -LiteralPath $ZipPath).Path
 $Root = (git rev-parse --show-toplevel 2>$null)
 if (-not $Root) { throw "Execute este script dentro de um clone Git do repositório $Repository." }
 Set-Location $Root
@@ -17,7 +18,7 @@ if ($Branch -ne "main") { throw "A branch atual é '$Branch'. Troque para main a
 $Temp = Join-Path ([IO.Path]::GetTempPath()) ("estufa-midias-" + [guid]::NewGuid())
 New-Item -ItemType Directory -Path $Temp | Out-Null
 try {
-    Expand-Archive -LiteralPath (Resolve-Path -LiteralPath $ZipPath) -DestinationPath $Temp
+    Expand-Archive -LiteralPath $ZipFullPath -DestinationPath $Temp
     $Files = Get-ChildItem -LiteralPath $Temp -Recurse -File
     $Photos = @($Files | Where-Object { $_.Extension -match '^\.(jpg|jpeg)$' } | Sort-Object Name)
     $Videos = @($Files | Where-Object { $_.Extension -match '^\.(mp4)$' } | Sort-Object Name)
