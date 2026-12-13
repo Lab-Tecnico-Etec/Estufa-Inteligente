@@ -31,8 +31,8 @@ As legendas acima descrevem apenas o conteúdo visual. Não afirmam que uma foto
 ## Vídeo
 
 - Original: `WhatsApp Video 2026-12-03 at 18.45.33.mp4`
-- Cópia preparada para apresentação: `estufa_video_sem_audio.mp4`
-- A cópia foi verificada tecnicamente: duração aproximada de 5,99 segundos, resolução 478 × 850, vídeo H.264 e nenhuma faixa de áudio. O original foi preservado no ZIP.
+- Cópia sem áudio: foi preparada e verificada tecnicamente em uma etapa anterior, com duração aproximada de 5,99 segundos, resolução 478 × 850, vídeo H.264 e nenhuma faixa de áudio.
+- **Disponibilidade atual:** o pacote mais recente recebido continha somente o vídeo original. A cópia sem áudio não está presente na branch `main` nem foi incluída no pacote atual; portanto, sua publicação continua pendente e a cópia precisa ser fornecida novamente ou regenerada a partir do original em ambiente local. O original permanece preservado.
 
 ## Leitura visual das fotografias
 
@@ -54,7 +54,7 @@ A equipe informou que o projeto funcionou perfeitamente. As fotos e o vídeo doc
 ## Situação de publicação
 
 - [x] ZIP recebido e conferido (7 fotos + vídeo original).
-- [x] Cópia do vídeo sem áudio preparada e validada.
+- [x] Cópia do vídeo sem áudio preparada e validada anteriormente (registro histórico; arquivo não incluído no pacote atual).
 - [x] Sete fotografias JPEG publicadas em `evidencias/fotos/`.
 - [x] Vídeo MP4 original publicado em `evidencias/videos/`.
 - [ ] Cópia do vídeo sem áudio publicada em `evidencias/videos/` (não incluída no envio atual).
