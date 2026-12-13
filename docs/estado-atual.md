@@ -24,6 +24,7 @@ O repositório público reúne firmware, sete fotografias, documentação de har
 - [x] Protocolo de ensaios quantitativos e roteiro de simulação Proteus.
 - [x] Issue de acompanhamento atualizada.
 - [x] Scripts de mídia revisados estaticamente: validação de vídeo/áudio, proteção contra sobrescrita e pré-condições de publicação.
+- [x] Checklist de entrega com critérios verificáveis e gates de release.
 
 ## Pendências reais
 
@@ -62,6 +63,10 @@ O firmware original foi preservado. O script de exportação foi reforçado para
 - A equipe informou que o protótipo funcionou perfeitamente; trata-se de relato, não de validação independente.
 - O esquema disponível é lógico, não um diagrama elétrico validado.
 - Fotos não permitem confirmar com segurança tensões, bornes, modelos e todas as conexões.
+
+## Checklist de aceite e release
+
+O [checklist de entrega](checklist-entrega.md) separa critérios de apresentação pública, validação técnica, segurança e release 1.0.0. Não criar tag nem declarar validação enquanto os gates correspondentes estiverem pendentes.
 
 ## Critério para considerar a entrega concluída
 
