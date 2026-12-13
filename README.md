@@ -30,7 +30,7 @@ O objetivo é demonstrar, em uma montagem física, como sensores, lógica embarc
 
 ## 📸 Demonstração e galeria
 
-A galeria abaixo reúne as fotografias do protótipo. O vídeo de apresentação será disponibilizado em versão sem áudio para proteger a privacidade de terceiros.
+A galeria abaixo reúne as fotografias do protótipo. O vídeo original foi removido da branch pública por conter vozes de terceiros. A versão pública sem áudio ainda será gerada e publicada após verificação.
 
 <!-- GALERIA-ESTUFA-INICIO -->
 ### Fotografias do protótipo
@@ -65,7 +65,7 @@ A galeria abaixo reúne as fotografias do protótipo. O vídeo de apresentação
 
 ### Vídeo de demonstração
 
-O vídeo original foi removido do repositório público porque contém vozes de terceiros. A equipe deve manter o arquivo original em armazenamento privado. A versão pública sem áudio será adicionada aqui após a edição.
+O vídeo original foi removido do repositório público porque contém vozes de terceiros. A equipe deve manter o original em armazenamento privado. A versão pública sem áudio ainda não foi gerada nem publicada. Consulte o [procedimento seguro de exportação](scripts/gerar-video-sem-audio.ps1) e as [instruções da pasta de vídeos](evidencias/videos/README.md).
 <!-- GALERIA-ESTUFA-FIM -->
 
 **Evidências:** [7 fotografias](evidencias/fotos/) · [inventário completo](docs/inventario-midias.md).
@@ -193,7 +193,7 @@ Ainda não foram publicados resultados numéricos rastreáveis de leituras, cicl
 Esses pontos estão documentados para decisão da equipe; o firmware original foi preservado sem alteração funcional nesta revisão.
 
 ## 📚 Documentação e arquivos do projeto
-- [Script PowerShell para publicar as 7 fotos e o(s) vídeo(s) disponíveis](scripts/publicar-midias.ps1) — valida o conteúdo do ZIP, copia os arquivos para as pastas de evidências, cria commit e envia para `main`.
+- [Script PowerShell para publicar fotos e vídeos já verificados](scripts/publicar-midias.ps1) · [Script para gerar MP4 sem faixa de áudio](scripts/gerar-video-sem-audio.ps1) — valida o conteúdo do ZIP, copia os arquivos para as pastas de evidências, cria commit e envia para `main`.
 - [Plano de ensaios quantitativos e simulação Proteus](docs/plano-ensaios-quantitativos-proteus.md) — protocolo, matriz T01–T12 e folha de medições; execução ainda pendente.
 - [Registro de decisões técnicas pendentes](docs/decisoes-tecnicas-pendentes.md) — decisões da equipe necessárias antes de modificar a lógica do firmware.
 
@@ -226,7 +226,8 @@ Estufa-Inteligente/
 ├── firmware/
 │   └── estufa_inteligente.ino
 ├── scripts/
-│   └── publicar-midias.ps1
+│   ├── publicar-midias.ps1
+│   └── gerar-video-sem-audio.ps1
 ├── docs/
 │   ├── esquema-logico-hardware.svg
 │   ├── hardware-base.md
