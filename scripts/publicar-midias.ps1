@@ -20,7 +20,13 @@ try {
     $Photos = @($Files | Where-Object { $_.Extension -match '^\.(jpg|jpeg)$' } | Sort-Object Name)
     $Videos = @($Files | Where-Object { $_.Extension -eq '.mp4' } | Sort-Object Name)
     if ($Photos.Count -ne 7) { throw "Esperadas 7 fotos JPEG; encontradas $($Photos.Count). Nada foi publicado." }
-    if ($Videos.Count -lt 1 -or $Videos.Count -gt 2) { throw "Esperado 1 vídeo original ou 2 vídeos (original e cópia sem áudio); encontrados $($Videos.Count). Nada foi publicado." }
+    if ($Videos.Count -gt 1) { throw "Inclua somente o vídeo derivado para publicação; nunca coloque o original neste ZIP." }
+    if ($Videos.Count -eq 1) {
+        if (-not (Get-Command ffprobe -ErrorAction SilentlyContinue)) { throw "FFprobe é obrigatório para verificar privacidade do vídeo antes da publicação." }
+        $AudioStreams = & ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$($Videos[0].FullName)"
+        if ($LASTEXITCODE -ne 0) { throw "Não foi possível verificar o vídeo. Nada foi publicado." }
+        if ($AudioStreams) { throw "O vídeo contém stream de áudio. Gere uma cópia sem áudio antes de publicar. Nada foi publicado." }
+    }
     $PhotoDir = Join-Path $Root "evidencias/fotos"
     $VideoDir = Join-Path $Root "evidencias/videos"
     New-Item -ItemType Directory -Force -Path $PhotoDir, $VideoDir | Out-Null
