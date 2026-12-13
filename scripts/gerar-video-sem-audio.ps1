@@ -24,39 +24,57 @@ $InputFull = (Resolve-Path -LiteralPath $InputPath).Path
 $OutputFull = [IO.Path]::GetFullPath($OutputPath)
 $OutputDir = Split-Path -Parent $OutputFull
 
-if ($InputFull -eq $OutputFull) {
+if ([string]::Equals($InputFull, $OutputFull, [StringComparison]::OrdinalIgnoreCase)) {
     throw "A saída não pode sobrescrever o original."
 }
-
+if (Test-Path -LiteralPath $OutputFull) {
+    throw "O destino já existe. Escolha outro OutputPath ou mova o arquivo existente; nada foi sobrescrito."
+}
 if (-not (Test-Path -LiteralPath $OutputDir -PathType Container)) {
     New-Item -ItemType Directory -Path $OutputDir -Force | Out-Null
 }
 
-# Garante que o arquivo de origem é um vídeo legível antes de converter.
+# Confirma que a origem contém uma faixa de vídeo legível.
 $ProbeInput = & ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of default=noprint_wrappers=1:nokey=1 "$InputFull"
 if ($LASTEXITCODE -ne 0 -or -not $ProbeInput) {
     throw "FFprobe não conseguiu identificar uma faixa de vídeo válida no original."
 }
 
-# -an remove a faixa de áudio do contêiner; o original não é modificado.
-& ffmpeg -hide_banner -y -i "$InputFull" -map 0:v:0 -c:v libx264 -preset medium -crf 20 -an -movflags +faststart "$OutputFull"
-if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $OutputFull -PathType Leaf)) {
-    throw "Falha ao gerar o MP4 sem áudio."
-}
+# Produz primeiro um arquivo temporário. O original nunca é alterado.
+$TempOutput = Join-Path $OutputDir ([IO.Path]::GetFileNameWithoutExtension($OutputFull) + "." + [guid]::NewGuid().ToString("N") + ".partial.mp4")
+try {
+    # Mapeia somente a primeira faixa de vídeo: áudio, legendas, dados,
+    # capítulos e metadados globais não são levados para o derivado.
+    & ffmpeg -hide_banner -y -i "$InputFull" -map 0:v:0 -c:v libx264 -preset medium -crf 20 -an -sn -dn -map_metadata -1 -map_chapters -1 -movflags +faststart "$TempOutput"
+    if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $TempOutput -PathType Leaf)) {
+        throw "Falha ao gerar o MP4 temporário sem áudio."
+    }
 
-# Verificação obrigatória: a saída não pode conter nenhum stream de áudio.
-$AudioStreams = & ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$OutputFull"
-if ($LASTEXITCODE -ne 0) {
-    throw "Não foi possível verificar o arquivo de saída."
-}
-if ($AudioStreams) {
-    Remove-Item -LiteralPath $OutputFull -Force
-    throw "A verificação detectou áudio no arquivo de saída. O arquivo foi removido."
-}
+    # Confirma faixa de vídeo válida e ausência total de faixas de áudio.
+    $VideoStreams = & ffprobe -v error -select_streams v:0 -show_entries stream=index,codec_name,width,height -of default=noprint_wrappers=1 "$TempOutput"
+    if ($LASTEXITCODE -ne 0 -or -not $VideoStreams) {
+        throw "A verificação não encontrou uma faixa de vídeo válida na saída."
+    }
 
-$VideoInfo = & ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of default=noprint_wrappers=1 "$OutputFull"
-Write-Host "Vídeo sem áudio gerado e verificado:"
-Write-Host $OutputFull
-Write-Host $VideoInfo
-Write-Host "Verificação de áudio: nenhum stream de áudio encontrado."
-Write-Host "O arquivo original foi preservado."
+    $AudioStreams = & ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$TempOutput"
+    if ($LASTEXITCODE -ne 0) {
+        throw "Não foi possível verificar as faixas de áudio da saída."
+    }
+    if ($AudioStreams) {
+        throw "A verificação detectou áudio no arquivo derivado."
+    }
+
+    # Só publica o nome final depois de todas as verificações passarem.
+    Move-Item -LiteralPath $TempOutput -Destination $OutputFull
+    Write-Host "Vídeo sem áudio gerado e verificado:"
+    Write-Host $OutputFull
+    Write-Host $VideoStreams
+    Write-Host "Verificação de áudio: nenhum stream de áudio encontrado."
+    Write-Host "Áudio, legendas, dados, capítulos e metadados globais não foram copiados."
+    Write-Host "O arquivo original foi preservado."
+}
+finally {
+    if (Test-Path -LiteralPath $TempOutput) {
+        Remove-Item -LiteralPath $TempOutput -Force
+    }
+}
