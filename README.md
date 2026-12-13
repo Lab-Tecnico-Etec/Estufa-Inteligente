@@ -151,7 +151,7 @@ Sensor DHT11 ──────────────┘        │
 | Calibração — úmido | 350 |
 | Limiar de início | ≤ 30% |
 | Limiar de parada | ≥ 60% |
-| Tempo máximo da bomba | 30.000 ms |
+| Limite nominal de tempo da bomba | 30.000 ms (verificado no ciclo de leitura) |
 | Intervalo de segurança | 60.000 ms |
 | Relé | Ativo em LOW |
 | Falha do sensor de solo | Média ≤ 5 ou ≥ 1018 |
