@@ -195,6 +195,7 @@ Esses pontos estão documentados para decisão da equipe; o firmware original fo
 ## 📚 Documentação e arquivos do projeto
 - [Script PowerShell para publicar as 7 fotos e o(s) vídeo(s) disponíveis](scripts/publicar-midias.ps1) — valida o conteúdo do ZIP, copia os arquivos para as pastas de evidências, cria commit e envia para `main`.
 - [Plano de ensaios quantitativos e simulação Proteus](docs/plano-ensaios-quantitativos-proteus.md) — protocolo, matriz T01–T12 e folha de medições; execução ainda pendente.
+- [Registro de decisões técnicas pendentes](docs/decisoes-tecnicas-pendentes.md) — decisões da equipe necessárias antes de modificar a lógica do firmware.
 
 | Documento | Conteúdo |
 |---|---|
@@ -204,6 +205,8 @@ Esses pontos estão documentados para decisão da equipe; o firmware original fo
 | [Relatório de validação](docs/relatorio-validacao.md) | Estado das evidências e validação |
 | [Inventário de mídias](docs/inventario-midias.md) | Relação dos arquivos de foto e vídeo recebidos |
 | [Estado atual](docs/estado-atual.md) | Entregas, limitações e próximas etapas |
+| [Decisões técnicas pendentes](docs/decisoes-tecnicas-pendentes.md) | Registro de aprovação das políticas de falha e calibração |
+| [Plano de ensaios / Proteus](docs/plano-ensaios-quantitativos-proteus.md) | Procedimento de testes físicos e simulação |
 | [Issue de consolidação](https://github.com/Lab-Tecnico-Etec/Estufa-Inteligente/issues/1) | Acompanhamento das pendências |
 
 ## 🔐 Segurança e limitações
