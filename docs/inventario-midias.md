@@ -31,8 +31,7 @@ As legendas acima descrevem apenas o conteúdo visual. Não afirmam que uma foto
 ## Vídeo
 
 - Original: `WhatsApp Video 2026-12-03 at 18.45.33.mp4`
-- Cópia sem áudio: foi preparada e verificada tecnicamente em uma etapa anterior, com duração aproximada de 5,99 segundos, resolução 478 × 850, vídeo H.264 e nenhuma faixa de áudio.
-- **Disponibilidade atual:** o pacote mais recente recebido continha somente o vídeo original. A cópia sem áudio não está presente na branch `main` nem foi incluída no pacote atual; portanto, sua publicação continua pendente e a cópia precisa ser fornecida novamente ou regenerada a partir do original em ambiente local. O original permanece preservado.
+- Cópia sem áudio: não está publicada na branch `main`. A referência histórica informa que uma versão sem áudio foi preparada anteriormente (5,99 s, 478 × 850, H.264, sem faixa de áudio), mas o arquivo derivado não está disponível entre os arquivos versionados nesta revisão. O vídeo original permanece preservado.
 
 ## Leitura visual das fotografias
 
@@ -54,12 +53,12 @@ A equipe informou que o projeto funcionou perfeitamente. As fotos e o vídeo doc
 ## Situação de publicação
 
 - [x] ZIP recebido e conferido (7 fotos + vídeo original).
-- [x] Cópia do vídeo sem áudio preparada e validada anteriormente (registro histórico; arquivo não incluído no pacote atual).
+- [ ] Cópia do vídeo sem áudio publicada em `evidencias/videos/`.
 - [x] Sete fotografias JPEG publicadas em `evidencias/fotos/`.
 - [x] Vídeo MP4 original publicado em `evidencias/videos/`.
 - [ ] Cópia do vídeo sem áudio publicada em `evidencias/videos/` (não incluída no envio atual).
 
-A publicação foi conferida na árvore da branch `main`: sete JPEGs em `evidencias/fotos/` e um MP4 em `evidencias/videos/`.
+A publicação foi conferida na árvore da branch `main` (commit `f95f3d32c29dc8ff33bce176dde16afa9fb6e336`): sete JPEGs em `evidencias/fotos/` e um MP4 original em `evidencias/videos/`. A galeria do README referencia os sete arquivos.
 
 ## Legendas
 
