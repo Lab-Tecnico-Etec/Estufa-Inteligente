@@ -14,8 +14,8 @@ A equipe informou que **o projeto funcionou perfeitamente**. O resultado é regi
 ## 3. Evidências disponíveis
 
 - Código-fonte Arduino recebido e publicado neste repositório.
-- Sete fotografias recebidas, mostrando a maquete da estufa e a montagem eletrônica em protoboard.
-- Vídeo de demonstração recebido; foi solicitada uma versão sem áudio para exibição visual.
+- [Sete fotografias publicadas](../evidencias/fotos/), mostrando a maquete da estufa e a montagem eletrônica em protoboard.
+- [Vídeo original publicado](../evidencias/videos/WhatsApp%20Video%202026-12-03%20at%2018.45.33.mp4); a cópia sem áudio ainda não está publicada.
 - Inventário e observações visuais em [inventario-midias.md](inventario-midias.md).
 
 ## 4. Comportamento especificado no firmware
@@ -38,7 +38,7 @@ Para completar a validação quantitativa, anexar quando disponíveis:
 
 ## 6. Conclusão
 
-O funcionamento bem-sucedido está registrado conforme relato explícito da equipe. A documentação técnica está em andamento e poderá ser ampliada com dados de teste, circuito Proteus e confirmação das ligações físicas. Nenhum resultado numérico foi estimado ou inventado.
+O funcionamento bem-sucedido está registrado conforme relato explícito da equipe. A documentação técnica está em andamento e poderá ser ampliada com dados de teste, circuito Proteus e confirmação das ligações físicas. As sete fotografias e o vídeo original já estão publicados; isso documenta a montagem e a demonstração, mas não comprova por si só os resultados quantitativos. Nenhum resultado numérico foi estimado ou inventado.
 
 ## 7. Limites do relatório
 
