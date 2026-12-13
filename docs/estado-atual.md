@@ -48,7 +48,7 @@ A análise do código identificou:
 3. A porcentagem do solo ainda é impressa mesmo quando a leitura é inválida.
 4. A calibração 800/350 precisa ser associada a medições reais.
 
-O firmware original foi preservado. Não foram declarados testes de compilação, bancada ou Proteus nesta atualização.
+O firmware original foi preservado. O procedimento FFmpeg/FFprobe foi exercitado com um vídeo sintético com áudio: a saída H.264 foi gerada e a verificação confirmou ausência de stream de áudio. Esse teste valida o pipeline de remoção, não processa nem valida o vídeo original da equipe. Não foram declarados testes de compilação, bancada ou Proteus nesta atualização.
 
 ## Integridade das evidências
 
