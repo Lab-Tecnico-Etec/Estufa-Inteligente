@@ -23,7 +23,7 @@ flowchart LR
   UNO[Arduino UNO]
   SOLO[Sensor de umidade do solo]
   DHT[DHT11]
-  BUZ[Buzzer / sirene]
+  D4[D4 reservado — saída silenciada; componente físico não confirmado]
   VG[LED verde]
   VR[LED vermelho]
   RELE[Módulo relé]
@@ -31,7 +31,7 @@ flowchart LR
 
   SOLO -->|Sinal analógico A0| UNO
   DHT -->|Dados D2| UNO
-  UNO -->|D4| BUZ
+  UNO -->|D4 reservado| D4
   UNO -->|D5| VG
   UNO -->|D6| VR
   UNO -->|D7 ativo em LOW| RELE
