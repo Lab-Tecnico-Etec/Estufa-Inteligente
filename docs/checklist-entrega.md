@@ -23,7 +23,7 @@ Este checklist separa apresentação pública, validação técnica e prontidão
 | T01 | Firmware corresponde à versão aprovada pela equipe | Confirmação dos responsáveis | Pendente |
 | T02 | Pinos, polaridades e parâmetros documentados correspondem ao código | Revisão cruzada README, hardware-base e firmware | Revisão estática realizada; confirmação física pendente |
 | T03 | Limitações e riscos estão registrados | Revisão do firmware e decisões D01–D05 | Documentado |
-| T04 | Decisões D01–D04 aprovadas antes de mudança funcional | Registro com opção, responsável e data | Pendente |
+| T04 | Decisões D01–D05 registradas/aprovadas antes de fechar hardware e mudança funcional | Registro com opção, responsável e data; D05 exige identificação física dos componentes e conexões | Pendente |
 | T05 | Diagrama elétrico corresponde à montagem real | Modelos, tensões, correntes, bornes, fontes, conexões e proteções | Pendente; SVG atual é apenas lógico e foi explicitamente sinalizado como preliminar |
 | T06 | Firmware compila para Arduino UNO | Log, versão da IDE/core e biblioteca DHT | Não executado |
 | T07 | Ensaios T01–T14 têm resultados rastreáveis | Planilha, logs, fotos e identificação do setup | Não executado |
