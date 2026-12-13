@@ -12,7 +12,7 @@
 
 ---
 
-> **Estado do projeto:** protótipo montado e funcionamento relatado como satisfatório pela equipe. A documentação técnica e a relação nominal dos cinco integrantes estão publicadas. As sete fotografias estão publicadas. O vídeo original contém vozes de terceiros e não deve ser divulgado; a versão pública será disponibilizada sem áudio.
+> **Estado do projeto:** protótipo montado e funcionamento relatado como satisfatório pela equipe. A documentação técnica e a relação nominal dos cinco integrantes estão publicadas. As sete fotografias estão publicadas. O vídeo original foi removido da branch pública por conter vozes de terceiros; a versão pública será disponibilizada sem áudio.
 
 ## 🌿 Sobre o projeto
 
@@ -65,7 +65,7 @@ A galeria abaixo reúne as fotografias do protótipo. O vídeo de apresentação
 
 ### Vídeo de demonstração
 
-O vídeo original foi preservado como material interno, pois contém áudio de outras pessoas. **Não divulgar o arquivo original.** A versão pública sem áudio será adicionada aqui após a edição.
+O vídeo original foi removido do repositório público porque contém vozes de terceiros. A equipe deve manter o arquivo original em armazenamento privado. A versão pública sem áudio será adicionada aqui após a edição.
 <!-- GALERIA-ESTUFA-FIM -->
 
 **Evidências:** [7 fotografias](evidencias/fotos/) · [inventário completo](docs/inventario-midias.md).
