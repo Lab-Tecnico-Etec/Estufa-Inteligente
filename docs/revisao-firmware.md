@@ -75,22 +75,13 @@ A tabela resume a prioridade efetiva das condições no bloco de controle da bom
 
 **Recuperação:** falha de solo é limpa quando a leitura volta à faixa válida. Falha DHT é limpa quando ambas as leituras deixam de ser NaN. O alarme de tempo máximo, diferentemente dessas falhas, não possui recuperação automática.
 
-## Matriz de testes recomendada
+## Matriz de testes e rastreabilidade
 
-| ID | Cenário | Resultado esperado a verificar |
-|---|---|---|
-| T01 | Solo abaixo/igual a 30% | Inicia irrigação se não houver falha nem bloqueio |
-| T02 | Solo entre 31% e 59% | Mantém o estado atual; não deve oscilar por limiar único |
-| T03 | Solo igual/acima de 60% durante irrigação | Desliga a bomba |
-| T04 | Bomba atinge 30 s | Desliga e ativa alarme/bloqueio |
-| T05 | Reinício após alarme de tempo máximo | Confirmar se o reset libera a operação |
-| T06 | Leitura do solo <= 5 ou >= 1018 | Desliga bomba e sinaliza falha |
-| T07 | DHT11 retorna NaN | Sinaliza falha; confirmar se irrigação deve continuar |
-| T08 | Após desligamento, antes de 60 s | Não permite novo acionamento |
-| T09 | Após completar 60 s de intervalo | Permite novo acionamento se solo estiver seco e sem bloqueios |
-| T10 | Recuperação de falha de sensor | Mensagem e sinalização retornam ao estado normal |
+A matriz operacional vigente está centralizada em [plano-ensaios-quantitativos-proteus.md](plano-ensaios-quantitativos-proteus.md) e contém T01–T14. Para evitar duas listas divergentes, esta revisão não mantém uma segunda numeração de testes.
 
-Registrar para cada teste: data, responsável, montagem, condição inicial, valores observados, resultado (passou/falhou), evidência e observações.
+Os cenários cobertos são: inicialização e estado seguro do relé (T01), acionamento por solo seco (T02), desligamento por solo úmido (T03), histerese (T04), falhas nos extremos do ADC (T05–T06), falha e recuperação do DHT11 (T07 e T14), timeout da bomba (T08), intervalo de segurança (T09), recuperação do sensor de solo (T10), LEDs (T11), buzzer silenciado (T12) e prioridade entre limiar úmido e timeout (T13).
+
+Todos permanecem **não executados** até que haja registro de bancada/simulação com data, responsável, montagem, condição inicial, valores observados, resultado, evidência e observações. A descrição do comportamento esperado não equivale a aprovação do ensaio.
 
 ## Plano de fechamento
 
@@ -102,6 +93,14 @@ Registrar para cada teste: data, responsável, montagem, condição inicial, val
 6. Avaliar se a amostragem bloqueante é aceitável para a demonstração.
 7. Executar a matriz de testes e anexar resultados reais.
 8. Somente então avaliar uma versão revisada do firmware.
+
+## Verificações adicionais do fluxo de controle
+
+- **Prioridade da parada:** a condição de solo úmido é avaliada antes do timeout no mesmo ciclo. Se ambas forem verdadeiras quando o bloco for executado, a bomba desliga por umidade e o alarme de tempo máximo não é ativado naquele ciclo.
+- **Atualização do timeout:** a verificação ocorre somente após o intervalo de leitura, a média das amostras do solo e as leituras do DHT11. O tempo nominal de 30.000 ms não constitui corte temporal rígido nem proteção elétrica independente.
+- **Indicação dos LEDs:** a saída vermelha é ativada quando a bomba está ligada ou qualquer uma das flags de falha/alarme está ativa. Assim, a cor vermelha não identifica isoladamente qual condição ocorreu; a mensagem Serial é necessária para distinguir o estado.
+- **Mensagem de estado Serial:** a ordem de prioridade exibida é falha de solo, falha DHT, alarme da bomba, irrigação e espera. Se houver mais de uma condição simultânea, somente a primeira correspondente será impressa como estado principal.
+- **Inicialização do relé:** o nível OFF é escrito antes de configurar o pino como saída; em placas AVR, o latch de saída é então mantido ao mudar o modo do pino. Isso é uma observação do código, não substitui verificação elétrica do módulo e do comportamento durante energização/reset.
 
 ## Limitações
 
