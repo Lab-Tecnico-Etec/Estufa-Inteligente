@@ -193,8 +193,8 @@ Ainda não foram publicados resultados numéricos rastreáveis de leituras, cicl
 Esses pontos estão documentados para decisão da equipe; o firmware original foi preservado sem alteração funcional nesta revisão.
 
 ## 📚 Documentação e arquivos do projeto
-- [Script de publicação de mídias](scripts/publicar-midias.ps1) — valida que qualquer MP4 não contenha áudio antes de permitir o envio. [Script de exportação sem áudio](scripts/gerar-video-sem-audio.ps1) — gera o derivado silenciado e verifica a ausência de faixa de áudio.
-- [Plano de ensaios quantitativos e simulação Proteus](docs/plano-ensaios-quantitativos-proteus.md) — protocolo, matriz T01–T12 e folha de medições; execução ainda pendente.
+- [Script de publicação de mídias](scripts/publicar-midias.ps1) — valida que qualquer MP4 não contenha áudio antes de permitir o envio. [Script de exportação sem áudio](scripts/gerar-video-sem-audio.ps1) — gera o derivado silenciado, valida a faixa de vídeo e a ausência de áudio, evita sobrescrever arquivos existentes e descarta metadados globais.
+- [Plano de ensaios quantitativos e simulação Proteus](docs/plano-ensaios-quantitativos-proteus.md) — protocolo, matriz T01–T14 e folha de medições; execução ainda pendente.
 - [Registro de decisões técnicas pendentes](docs/decisoes-tecnicas-pendentes.md) — decisões da equipe necessárias antes de modificar a lógica do firmware.
 
 | Documento | Conteúdo |
