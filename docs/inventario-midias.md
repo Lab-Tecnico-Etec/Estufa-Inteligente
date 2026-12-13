@@ -1,5 +1,7 @@
 # Inventário de mídias — Estufa Inteligente
 
+**Conferência da branch `main`:** 12/12/2026 — sete fotografias JPEG publicadas; nenhum arquivo MP4 presente em `evidencias/videos/`. O inventário descreve o estado atual do repositório; deverá ser atualizado novamente quando o derivado sem áudio for publicado.
+
 ## Pacote recebido
 
 O pacote original recebido pela equipe continha sete fotografias JPEG e um vídeo MP4. As sete fotos permanecem publicadas. O vídeo original foi removido da branch pública porque contém vozes de terceiros.
