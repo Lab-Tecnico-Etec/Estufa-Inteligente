@@ -45,7 +45,7 @@ O repositório público reúne firmware, sete fotografias, documentação de har
 - [ ] Registrar duração e quantidade dos ciclos de irrigação.
 - [ ] Confirmar modelos, alimentação, bomba, relé, bornes e conexões.
 - [ ] Executar a matriz de testes e anexar evidências.
-- [ ] Aprovar as decisões D01–D04 antes de alterar a lógica funcional do firmware.
+- [ ] Aprovar as decisões D01–D04 antes de alterar a lógica funcional do firmware e concluir D05 com identificação física do hardware.
 
 ## Revisão estática do firmware
 
