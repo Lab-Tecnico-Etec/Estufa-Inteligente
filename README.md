@@ -12,7 +12,7 @@
 
 ---
 
-> **Estado do projeto:** protótipo montado e funcionamento relatado como satisfatório pela equipe. A documentação técnica e a relação nominal dos cinco integrantes estão publicadas. As sete fotografias estão publicadas. O vídeo original foi removido da branch pública por conter vozes de terceiros; a versão pública será disponibilizada sem áudio.
+> **Estado do projeto:** protótipo montado e funcionamento relatado como satisfatório pela equipe. A documentação técnica e a relação nominal dos cinco integrantes estão publicadas. As sete fotografias estão publicadas. O vídeo original foi removido da branch pública por conter vozes de terceiros; a versão pública sem áudio ainda está pendente de geração e verificação.
 
 ## 🌿 Sobre o projeto
 
