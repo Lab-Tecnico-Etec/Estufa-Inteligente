@@ -1,6 +1,6 @@
 # Estado atual do projeto
 
-**Atualizado em:** 12/12/2026  
+**Atualizado em:** 13/12/2026  
 **Repositório:** [Lab-Tecnico-Etec/Estufa-Inteligente](https://github.com/Lab-Tecnico-Etec/Estufa-Inteligente)  
 **Branch principal:** `main`
 
@@ -68,6 +68,10 @@ O firmware original foi preservado. O script de exportação foi reforçado para
 - A equipe informou que o protótipo funcionou perfeitamente; trata-se de relato, não de validação independente.
 - O esquema disponível é lógico, não um diagrama elétrico validado.
 - Fotos não permitem confirmar com segurança tensões, bornes, modelos e todas as conexões.
+
+## Plano operacional de fechamento
+
+Foi publicado o [plano operacional de fechamento das pendências](fechamento-operacional-pendencias.md), com evidências exigidas para vídeo, execução dos scripts, decisões D01–D05, validação técnica e critérios de encerramento. Ele não transforma dependências externas em itens concluídos.
 
 ## Checklist de aceite e release
 
