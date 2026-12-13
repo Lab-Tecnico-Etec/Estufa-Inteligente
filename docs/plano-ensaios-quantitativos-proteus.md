@@ -12,7 +12,7 @@
 | Sensor de solo | A0 |
 | DHT11 | D2 |
 | Relé | D7, acionamento em LOW |
-| Buzzer | D4 |
+| Saída reservada para buzzer (não confirmado fisicamente) | D4 |
 | LED verde / vermelho | D5 / D6 |
 | Referência de solo seco | 800 |
 | Referência de solo úmido | 350 |
@@ -71,7 +71,7 @@ Preencher os campos de resultado somente após executar cada ensaio. Repetir cad
 | T09 | Após desligamento, manter solo seco | Não reiniciar antes de 60.000 ms | Tempo entre desligamento e novo acionamento | Não executado |
 | T10 | Normalizar sensor após falha | Exibir recuperação e limpar falha de solo | Leitura e tempo de recuperação | Não executado |
 | T11 | Observar LEDs em espera, irrigação e falha | Verde em espera; vermelho em irrigação/falha | Estado e tensão nos pinos | Não executado |
-| T12 | Confirmar estado do buzzer | Deve permanecer sem saída sonora no firmware público atual | Confirmar nível LOW/noTone e registrar se o hardware está conectado | Não executado |
+| T12 | Confirmar estado da saída D4 | Deve permanecer em LOW/noTone no firmware público atual; presença do buzzer físico não está confirmada | Confirmar nível LOW/noTone e registrar se o hardware está conectado | Não executado |
 | T13 | Durante irrigação, atingir simultaneamente limiar úmido e limite temporal | O timeout é avaliado primeiro; deve ativar `alarmeBomba` e desligar a bomba por tempo máximo | Registrar umidade calculada, tempo decorrido, mensagem Serial e estado de `alarmeBomba` | Não executado |
 | T14 | Recuperar DHT11 após uma leitura NaN | Exibir mensagem de normalização e voltar a mostrar dados ambientais válidos | Registrar sequência de falha/recuperação e valores do DHT11 | Não executado |
 
