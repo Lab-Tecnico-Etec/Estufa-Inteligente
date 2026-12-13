@@ -96,7 +96,7 @@ Sensor de umidade do solo ─┐
 Sensor DHT11 ──────────────┘        │
                                     ├─> LED verde
                                     ├─> LED vermelho
-                                    └─> Buzzer (desativado no firmware atual)
+                                    └─> D4 reservado (saída silenciada no firmware atual)
 ```
 
 ### Esquema lógico
