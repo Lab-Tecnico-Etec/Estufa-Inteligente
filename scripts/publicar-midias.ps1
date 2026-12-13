@@ -28,9 +28,6 @@ $Temp = Join-Path ([IO.Path]::GetTempPath()) ("estufa-midias-" + [guid]::NewGuid
 New-Item -ItemType Directory -Path $Temp | Out-Null
 try {
     Expand-Archive -LiteralPath $ZipFullPath -DestinationPath $Temp
-    if ($LASTEXITCODE -ne 0) {
-        throw "Falha ao extrair o ZIP."
-    }
 
     $Files = @(Get-ChildItem -LiteralPath $Temp -Recurse -File)
     $Photos = @($Files | Where-Object { $_.Extension -match '^\.(jpg|jpeg)$' } | Sort-Object Name)
