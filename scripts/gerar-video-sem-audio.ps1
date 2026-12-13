@@ -49,7 +49,7 @@ $TempOutput = Join-Path $OutputDir ([IO.Path]::GetFileNameWithoutExtension($Outp
 try {
     # Mapeia somente a primeira faixa de vídeo: áudio, legendas, dados,
     # capítulos e metadados globais não são levados para o derivado.
-    & ffmpeg -hide_banner -y -i "$InputFull" -map 0:v:0 -c:v libx264 -preset medium -crf 20 -an -sn -dn -map_metadata -1 -map_chapters -1 -movflags +faststart "$TempOutput"
+    & ffmpeg -hide_banner -y -i "$InputFull" -map 0:v:0 -c:v libx264 -preset medium -crf 20 -an -sn -dn -map_metadata -1 -map_metadata:s -1 -map_chapters -1 -movflags +faststart "$TempOutput"
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $TempOutput -PathType Leaf)) {
         throw "Falha ao gerar o MP4 temporário sem áudio."
     }
