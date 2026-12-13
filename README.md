@@ -205,6 +205,7 @@ Esses pontos estão documentados para decisão da equipe; o firmware original fo
 | [Relatório de validação](docs/relatorio-validacao.md) | Estado das evidências e validação |
 | [Inventário de mídias](docs/inventario-midias.md) | Relação dos arquivos de foto e vídeo recebidos |
 | [Estado atual](docs/estado-atual.md) | Entregas, limitações e próximas etapas |
+| [Checklist de entrega](docs/checklist-entrega.md) | Critérios de aceite, segurança e gates para release 1.0.0 |
 | [Decisões técnicas pendentes](docs/decisoes-tecnicas-pendentes.md) | Registro de aprovação das políticas de falha e calibração |
 | [Plano de ensaios / Proteus](docs/plano-ensaios-quantitativos-proteus.md) | Procedimento de testes físicos e simulação |
 | [Issue de consolidação](https://github.com/Lab-Tecnico-Etec/Estufa-Inteligente/issues/1) | Acompanhamento das pendências |
@@ -235,6 +236,7 @@ Estufa-Inteligente/
 │   ├── relatorio-validacao.md
 │   ├── revisao-firmware.md
 │   ├── estado-atual.md
+│   ├── checklist-entrega.md
 │   ├── decisoes-tecnicas-pendentes.md
 │   └── plano-ensaios-quantitativos-proteus.md
 └── evidencias/
