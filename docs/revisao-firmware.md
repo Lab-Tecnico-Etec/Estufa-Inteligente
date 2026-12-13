@@ -43,15 +43,15 @@ Os pontos 800 (seco) e 350 (úmido) são constantes no código. A porcentagem re
 
 **Ação necessária:** registrar como esses valores foram obtidos e em quais condições. Não tratar os percentuais como uma medição universal sem calibração física.
 
-### 6. A rotina de amostragem contém pausas bloqueantes
+### 5. A rotina de amostragem contém pausas bloqueantes
 
 **Evidência no código:** `lerSolo()` executa dez chamadas a `analogRead()` e aplica `delay(10)` entre elas.
 
-**Efeito:** a coleta ocupa aproximadamente 100 ms por ciclo, além do tempo das próprias leituras. Durante esse trecho, o `loop()` não executa outras tarefas. O controle da sirene também fica temporariamente sem atualização durante a amostragem.
+**Efeito:** a coleta ocupa aproximadamente 100 ms por ciclo, além do tempo das próprias leituras. Durante esse trecho, o `loop()` não executa outras tarefas. O loop também fica temporariamente ocupado durante a amostragem; o buzzer permanece silenciado pelo firmware.
 
 **Decisão necessária:** para o protótipo atual, confirmar se essa latência é aceitável. Uma futura implementação não bloqueante deve ser tratada como melhoria separada e testada para não alterar os tempos de controle.
 
-### 5. Alimentação e estágio de potência não estão definidos pelo firmware
+### 6. Alimentação e estágio de potência não estão definidos pelo firmware
 
 O código controla um módulo relé pelo pino D7, ativo em LOW. Ele não informa tensão/corrente da bomba, fonte externa, bornes do relé, isolamento ou proteção elétrica.
 
@@ -64,8 +64,8 @@ A tabela resume a prioridade efetiva das condições no bloco de controle da bom
 | Condição observada no ciclo | Ação sobre a bomba | Estado/sinalização |
 |---|---|---|
 | Leitura média do solo <= 5 ou >= 1018 | Desliga se estiver ligada; não inicia | Falha de solo; LED vermelho; mensagem Serial |
-| Solo válido e bomba ligada, umidade calculada >= 60% | Desliga | LED verde se não houver outra falha |
 | Bomba ligada e tempo decorrido >= 30.000 ms | Desliga e ativa bloqueio latched | LED vermelho; alarme permanece até reset |
+| Solo válido e bomba ligada, umidade calculada >= 60% | Desliga | LED verde se não houver outra falha |
 | Bomba desligada, solo válido e umidade calculada <= 30%, sem alarme | Liga se o intervalo de 60.000 ms permitir | LED vermelho |
 | Solo entre os limiares, sem condição de desligamento | Mantém o estado atual | Estado indicado pelos LEDs |
 | Falha do DHT11 | Não altera diretamente a decisão da bomba | LED vermelho e mensagem Serial; dados ambientais omitidos |
