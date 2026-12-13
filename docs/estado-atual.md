@@ -1,6 +1,6 @@
 # Estado atual do projeto
 
-**Atualizado em:** 13/12/2026  
+**Atualizado em:** 12/12/2026  
 **Repositório:** [Lab-Tecnico-Etec/Estufa-Inteligente](https://github.com/Lab-Tecnico-Etec/Estufa-Inteligente)  
 **Branch principal:** `main`
 
