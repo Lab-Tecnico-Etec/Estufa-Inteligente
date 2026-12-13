@@ -225,13 +225,17 @@ Estufa-Inteligente/
 ├── README.md
 ├── firmware/
 │   └── estufa_inteligente.ino
+├── scripts/
+│   └── publicar-midias.ps1
 ├── docs/
 │   ├── esquema-logico-hardware.svg
 │   ├── hardware-base.md
 │   ├── inventario-midias.md
 │   ├── relatorio-validacao.md
 │   ├── revisao-firmware.md
-│   └── estado-atual.md
+│   ├── estado-atual.md
+│   ├── decisoes-tecnicas-pendentes.md
+│   └── plano-ensaios-quantitativos-proteus.md
 └── evidencias/
     ├── fotos/
     └── videos/
