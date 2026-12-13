@@ -24,6 +24,8 @@ O repositório público reúne firmware, sete fotografias, documentação de har
 - [x] Protocolo de ensaios quantitativos e roteiro de simulação Proteus.
 - [x] Issue de acompanhamento atualizada.
 - [x] Scripts de mídia revisados estaticamente: validação de vídeo/áudio, proteção contra sobrescrita e pré-condições de publicação.
+- [x] Script de publicação reforçado para não sobrescrever evidências existentes com mesmo nome e conteúdo diferente (comparação SHA-256); arquivos idênticos são reutilizados.
+- [x] Hardware-base e esquema SVG esclarecem que D4 é uma saída reservada/silenciada e que a presença física do buzzer não foi confirmada.
 - [x] Checklist de entrega com critérios verificáveis e gates de release.
 
 ## Pendências reais
