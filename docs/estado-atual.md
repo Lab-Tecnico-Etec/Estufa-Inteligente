@@ -1,6 +1,6 @@
 # Estado atual do projeto
 
-**Atualizado em:** 12/12/2026  
+**Atualizado em:** 13/12/2026  
 **Repositório:** [Lab-Tecnico-Etec/Estufa-Inteligente](https://github.com/Lab-Tecnico-Etec/Estufa-Inteligente)  
 **Branch principal:** `main`
 
@@ -21,6 +21,7 @@ O repositório está público e contém o firmware Arduino, documentação-base 
 - [x] Relatório de validação com distinção entre relato da equipe e dados medidos.
 - [x] Revisão estática do firmware com pontos de atenção e matriz de testes.
 - [x] Issue de acompanhamento para concluir evidências e documentação.
+- [x] Registro formal das decisões técnicas pendentes criado em `docs/decisoes-tecnicas-pendentes.md`.
 
 ## Pendências de publicação e validação
 
@@ -33,6 +34,8 @@ O repositório está público e contém o firmware Arduino, documentação-base 
 - [ ] Decidir a política de recuperação do alarme de tempo máximo e o tratamento da falha DHT11.
 
 ## Revisão estática: decisões pendentes
+
+As escolhas necessárias foram organizadas em um [registro de decisões técnicas](decisoes-tecnicas-pendentes.md), sem alterar o firmware original.
 
 A revisão do código identificou:
 1. O alarme de tempo máximo permanece travado até reinicialização, pois não há limpeza de `alarmeBomba`.
