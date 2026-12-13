@@ -1,6 +1,6 @@
 # Estado atual do projeto
 
-**Atualizado em:** 13/12/2026  
+**Atualizado em:** 12/12/2026  
 **Repositório:** [Lab-Tecnico-Etec/Estufa-Inteligente](https://github.com/Lab-Tecnico-Etec/Estufa-Inteligente)  
 **Branch principal:** `main`
 
@@ -25,7 +25,7 @@ O repositório está público e contém o firmware Arduino, documentação-base 
 
 ## Pendências de publicação e validação
 
-- [ ] Publicar a cópia MP4 sem áudio em `evidencias/videos/` (o original já está publicado).
+- [ ] Publicar a cópia MP4 sem áudio em `evidencias/videos/` (o arquivo derivado não está versionado; o original está preservado).
 - [ ] Obter e publicar o arquivo Proteus, caso exista e seja disponibilizado.
 - [ ] Registrar leituras reais do sensor de solo e do DHT11.
 - [ ] Registrar duração e quantidade dos ciclos de irrigação.
@@ -55,9 +55,9 @@ A composição nominal publicada no README foi conferida no cadastro institucion
 - O esquema atual é lógico e não deve ser usado como diagrama elétrico de montagem.
 - Fotos não permitem confirmar com segurança todos os fios, modelos, tensões ou bornes.
 - Não foram inventados resultados experimentais.
-- A publicação dos binários foi confirmada na árvore da branch `main`: 7 JPEGs em `evidencias/fotos/` e 1 MP4 em `evidencias/videos/`.
+- A publicação dos binários foi confirmada na árvore da branch `main`, commit `f95f3d32c29dc8ff33bce176dde16afa9fb6e336`: 7 JPEGs em `evidencias/fotos/` e 1 MP4 original em `evidencias/videos/`. A galeria do README referencia as sete fotos e o vídeo.
 - O firmware foi preservado sem alterações funcionais nesta etapa.
 
 ## Próximo marco
 
-O próximo marco é publicar a cópia sem áudio (se mantida como requisito) e obter dados suficientes para validar o circuito e o comportamento do firmware. Até que isso seja feito, o projeto deve ser apresentado como **protótipo funcional conforme relato da equipe, com documentação técnica em consolidação**.
+O pacote público de apresentação está organizado: sete fotos e vídeo original publicados, galeria do README e inventário corrigido. O próximo marco técnico é obter dados reais de ensaio, confirmar a montagem elétrica e decidir as políticas de falha antes de alterar o firmware. A cópia sem áudio permanece como derivado opcional ainda não versionado. Até que isso seja feito, o projeto deve ser apresentado como **protótipo funcional conforme relato da equipe, com documentação técnica em consolidação**.
