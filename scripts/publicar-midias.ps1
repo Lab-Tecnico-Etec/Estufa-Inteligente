@@ -36,7 +36,7 @@ try {
             $EntryPath = $Entry.FullName.Replace('\', '/')
             if ([string]::IsNullOrWhiteSpace($EntryPath) -or
                 $EntryPath.StartsWith('/') -or
-                $EntryPath -match '^[A-Za-z]:' -or
+                $EntryPath -match ':' -or
                 @($EntryPath.Split('/') | Where-Object { $_ -eq '..' }).Count -gt 0) {
                 throw "O ZIP contém caminho absoluto ou traversal: $($Entry.FullName). Nada foi extraído."
             }
