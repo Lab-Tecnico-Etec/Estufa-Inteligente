@@ -2,7 +2,7 @@
 
 ## Pacote recebido
 
-O arquivo `estufa-fotos.zip` contém sete fotografias JPEG e o vídeo original MP4. Os nomes originais foram preservados no pacote. O conteúdo foi conferido: não falta nenhum dos oito registros listados abaixo.
+O pacote recebido contém sete fotografias JPEG e o vídeo original MP4. Os nomes originais foram preservados. Os oito arquivos foram conferidos e publicados no repositório.
 
 ### Fotografias
 
@@ -55,10 +55,11 @@ A equipe informou que o projeto funcionou perfeitamente. As fotos e o vídeo doc
 
 - [x] ZIP recebido e conferido (7 fotos + vídeo original).
 - [x] Cópia do vídeo sem áudio preparada e validada.
-- [x] Pastas de destino preparadas em `evidencias/fotos/` e `evidencias/videos/` com instruções de preservação.
-- [ ] Arquivos de mídia binários publicados no repositório GitHub.
+- [x] Sete fotografias JPEG publicadas em `evidencias/fotos/`.
+- [x] Vídeo MP4 original publicado em `evidencias/videos/`.
+- [ ] Cópia do vídeo sem áudio publicada em `evidencias/videos/` (não incluída no envio atual).
 
-A preparação local das mídias não significa que os binários já estejam publicados no GitHub. A publicação será marcada como concluída somente após confirmação do envio dos arquivos ao repositório.
+A publicação foi conferida na árvore da branch `main`: sete JPEGs em `evidencias/fotos/` e um MP4 em `evidencias/videos/`.
 
 ## Legendas
 
