@@ -21,7 +21,7 @@ if (-not (Test-Path -LiteralPath $InputPath -PathType Leaf)) {
 }
 
 $InputFull = (Resolve-Path -LiteralPath $InputPath).Path
-$OutputFull = [IO.Path]::GetFullPath((Join-Path (Get-Location).Path $OutputPath))
+$OutputFull = [IO.Path]::GetFullPath($OutputPath)
 $OutputDir = Split-Path -Parent $OutputFull
 
 if ($InputFull -eq $OutputFull) {
