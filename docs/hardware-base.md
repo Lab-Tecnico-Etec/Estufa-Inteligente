@@ -10,7 +10,7 @@ Diagrama visual: [abrir esquema lógico em SVG](esquema-logico-hardware.svg).
 |---|---:|---|---|
 | Sensor de umidade do solo | A0 | Entrada analógica | O firmware faz 10 leituras e calcula a média. |
 | DHT11 | D2 | Dados digitais | Biblioteca `DHT.h`; tipo configurado como DHT11. |
-| Buzzer/sirene | D4 | Saída digital/PWM por `tone()` | Alterna tons de 1.500 e 3.000 Hz em caso de falha/alarme. |
+| Buzzer/sirene | D4 | Saída digital | O componente está mapeado no hardware, mas o firmware público atual mantém o buzzer silenciado (`noTone()` e nível LOW). |
 | LED verde | D5 | Saída digital | Ligado no estado de espera sem falhas. |
 | LED vermelho | D6 | Saída digital | Ligado durante irrigação ou em condição de falha/alarme. |
 | Módulo relé | D7 | Saída digital | Acionamento ativo em nível LOW; desligado em HIGH. |
@@ -44,7 +44,7 @@ A linha tracejada entre relé e bomba representa apenas a função indicada pelo
 
 - **Sensor de solo:** saída analógica do módulo/sensor deve chegar a A0. Alimentação e GND precisam ser confirmados na montagem.
 - **DHT11:** linha de dados no pino D2. Alimentação, GND e eventual resistor de pull-up dependem do módulo/versão do sensor utilizado e precisam ser conferidos.
-- **Buzzer:** sinal de controle no D4. Confirmar se é buzzer ativo/passivo e se o módulo pode ser acionado diretamente pelo pino ou exige driver.
+- **Buzzer:** conectado/mapeado em D4, mas sem sinal sonoro no firmware público atual. Confirmar se é buzzer ativo/passivo e se o módulo exige driver antes de reativar.
 - **LED verde:** controle no D5.
 - **LED vermelho:** controle no D6.
 - **Relé:** entrada de controle no D7. A lógica do código é ativa em LOW. Alimentação do módulo e contatos COM/NO/NC não estão especificados no código.
