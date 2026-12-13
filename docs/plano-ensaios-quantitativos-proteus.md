@@ -72,6 +72,8 @@ Preencher os campos de resultado somente após executar cada ensaio. Repetir cad
 | T10 | Normalizar sensor após falha | Exibir recuperação e limpar falha de solo | Leitura e tempo de recuperação | Não executado |
 | T11 | Observar LEDs em espera, irrigação e falha | Verde em espera; vermelho em irrigação/falha | Estado e tensão nos pinos | Não executado |
 | T12 | Confirmar estado do buzzer | Deve permanecer sem saída sonora no firmware público atual | Confirmar nível LOW/noTone e registrar se o hardware está conectado | Não executado |
+| T13 | Durante irrigação, atingir simultaneamente limiar úmido e limite temporal | A condição de umidade é avaliada primeiro; deve desligar sem ativar o alarme de tempo nesse ciclo | Registrar umidade calculada, tempo decorrido, mensagem Serial e estado de `alarmeBomba` | Não executado |
+| T14 | Recuperar DHT11 após uma leitura NaN | Exibir mensagem de normalização e voltar a mostrar dados ambientais válidos | Registrar sequência de falha/recuperação e valores do DHT11 | Não executado |
 
 ## 4. Folha de registro quantitativo
 
@@ -105,7 +107,7 @@ Para montar uma simulação reproduzível:
 3. Representar o DHT11 apenas se o modelo/simulador disponível suportar o componente e a biblioteca utilizada. Caso contrário, registrar explicitamente a limitação; não substituir silenciosamente por um sensor diferente.
 4. Representar o relé em D7 com lógica ativa em LOW e uma carga indicadora de baixa tensão. Não simular conexão de rede elétrica.
 5. Representar LEDs em D5/D6. O buzzer em D4 deve permanecer sem acionamento conforme o firmware atual.
-6. Executar os cenários T01–T12 que forem suportados pelo modelo.
+6. Executar os cenários T01–T14 que forem suportados pelo modelo.
 7. Salvar o projeto Proteus, versão do software, modelos utilizados, arquivo HEX/firmware, capturas de tela e logs em `docs/proteus/` ou `evidencias/proteus/`.
 8. Comparar a saída simulada com o comportamento esperado, anotando os cenários não suportados.
 
