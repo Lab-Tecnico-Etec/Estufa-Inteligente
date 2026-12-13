@@ -30,7 +30,8 @@ As legendas acima descrevem apenas o conteúdo visual. Não afirmam que uma foto
 
 ## Vídeo
 
-- Original: `WhatsApp Video 2026-12-03 at 18.45.33.mp4`.
+- Original: removido da branch pública `main` porque contém vozes de terceiros. A equipe deve manter o original em armazenamento privado.
+- Versão pública: ainda pendente de edição e publicação sem faixa de áudio.
 - **Tratamento de áudio / privacidade:** a gravação contém áudio de outras pessoas. Para a versão pública de apresentação, publicar uma cópia sem faixa de áudio (silenciada), evitando expor vozes de terceiros. Manter o MP4 original preservado como evidência restrita à equipe; não o usar como versão pública enquanto contiver essas vozes.
 
 ## Leitura visual das fotografias
@@ -54,9 +55,10 @@ A equipe informou que o projeto funcionou perfeitamente. As fotos e o vídeo doc
 
 - [x] ZIP recebido e conferido (7 fotos + vídeo original).
 - [x] Sete fotografias JPEG publicadas em `evidencias/fotos/`.
-- [x] Vídeo MP4 original publicado em `evidencias/videos/`.
+- [x] MP4 original removido do repositório público por privacidade.
 - [ ] Publicar a cópia sem áudio como versão pública de apresentação.
-- [x] Definir o áudio original com vozes de terceiros como material não destinado à divulgação pública.
+- [x] Remover o MP4 original da branch pública para impedir a exposição das vozes de terceiros.
+- [x] Definir o áudio original como material privado da equipe.
 
 A publicação foi conferida na árvore da branch `main` (commit `f95f3d32c29dc8ff33bce176dde16afa9fb6e336`): sete JPEGs em `evidencias/fotos/` e um MP4 original em `evidencias/videos/`. A galeria do README referencia os sete arquivos.
 
