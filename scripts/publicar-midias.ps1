@@ -20,7 +20,7 @@ try {
     $Photos = @($Files | Where-Object { $_.Extension -match '^\.(jpg|jpeg)$' } | Sort-Object Name)
     $Videos = @($Files | Where-Object { $_.Extension -eq '.mp4' } | Sort-Object Name)
     if ($Photos.Count -ne 7) { throw "Esperadas 7 fotos JPEG; encontradas $($Photos.Count). Nada foi publicado." }
-    if ($Videos.Count -ne 2) { throw "Esperados 2 vídeos MP4 (original e sem áudio); encontrados $($Videos.Count). Nada foi publicado." }
+    if ($Videos.Count -lt 1 -or $Videos.Count -gt 2) { throw "Esperado 1 vídeo original ou 2 vídeos (original e cópia sem áudio); encontrados $($Videos.Count). Nada foi publicado." }
     $PhotoDir = Join-Path $Root "evidencias/fotos"
     $VideoDir = Join-Path $Root "evidencias/videos"
     New-Item -ItemType Directory -Force -Path $PhotoDir, $VideoDir | Out-Null
