@@ -57,8 +57,27 @@ try {
     $PhotoDir = Join-Path $Root "evidencias/fotos"
     $VideoDir = Join-Path $Root "evidencias/videos"
     New-Item -ItemType Directory -Force -Path $PhotoDir, $VideoDir | Out-Null
-    foreach ($File in $Photos) { Copy-Item -LiteralPath $File.FullName -Destination (Join-Path $PhotoDir $File.Name) -Force }
-    foreach ($File in $Videos) { Copy-Item -LiteralPath $File.FullName -Destination (Join-Path $VideoDir $File.Name) -Force }
+
+    # Nunca sobrescrever evidência existente. Arquivos idênticos podem ser reutilizados;
+    # nomes iguais com conteúdo diferente interrompem a publicação antes de copiar.
+    $CopyPlan = @()
+    foreach ($File in $Photos) {
+        $Destination = Join-Path $PhotoDir $File.Name
+        if (Test-Path -LiteralPath $Destination -PathType Leaf) {
+            $SourceHash = (Get-FileHash -LiteralPath $File.FullName -Algorithm SHA256).Hash
+            $DestinationHash = (Get-FileHash -LiteralPath $Destination -Algorithm SHA256).Hash
+            if ($SourceHash -ne $DestinationHash) { throw "Já existe uma foto com o mesmo nome e conteúdo diferente: $Destination. Nada foi sobrescrito." }
+        } else { $CopyPlan += [pscustomobject]@{ Source = $File.FullName; Destination = $Destination } }
+    }
+    foreach ($File in $Videos) {
+        $Destination = Join-Path $VideoDir $File.Name
+        if (Test-Path -LiteralPath $Destination -PathType Leaf) {
+            $SourceHash = (Get-FileHash -LiteralPath $File.FullName -Algorithm SHA256).Hash
+            $DestinationHash = (Get-FileHash -LiteralPath $Destination -Algorithm SHA256).Hash
+            if ($SourceHash -ne $DestinationHash) { throw "Já existe um vídeo com o mesmo nome e conteúdo diferente: $Destination. Nada foi sobrescrito." }
+        } else { $CopyPlan += [pscustomobject]@{ Source = $File.FullName; Destination = $Destination } }
+    }
+    foreach ($Item in $CopyPlan) { Copy-Item -LiteralPath $Item.Source -Destination $Item.Destination }
 
     $Gallery = [System.Collections.Generic.List[string]]::new()
     $Gallery.Add("### Fotografias do prototipo")
