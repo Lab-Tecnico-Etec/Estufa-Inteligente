@@ -25,7 +25,7 @@ O repositório está público e contém o firmware Arduino, documentação-base 
 
 ## Pendências de publicação e validação
 
-- [ ] Publicar a cópia MP4 sem áudio em `evidencias/videos/` (o arquivo derivado não está versionado; o original está preservado).
+- [x] Preservar o vídeo original com áudio; só criar derivado sem áudio se a avaliação confirmar que o som prejudica a apresentação.
 - [ ] Obter e publicar o arquivo Proteus, caso exista e seja disponibilizado.
 - [ ] Registrar leituras reais do sensor de solo e do DHT11.
 - [ ] Registrar duração e quantidade dos ciclos de irrigação.
@@ -60,4 +60,4 @@ A composição nominal publicada no README foi conferida no cadastro institucion
 
 ## Próximo marco
 
-O pacote público de apresentação está organizado: sete fotos e vídeo original publicados, galeria do README e inventário corrigido. O próximo marco técnico é obter dados reais de ensaio, confirmar a montagem elétrica e decidir as políticas de falha antes de alterar o firmware. A cópia sem áudio permanece como derivado opcional ainda não versionado. Até que isso seja feito, o projeto deve ser apresentado como **protótipo funcional conforme relato da equipe, com documentação técnica em consolidação**.
+O pacote público de apresentação está organizado: sete fotos e vídeo original publicados, galeria do README e inventário corrigido. O próximo marco técnico é obter dados reais de ensaio, confirmar a montagem elétrica e decidir as políticas de falha antes de alterar o firmware. O áudio original deve ser preservado. Uma versão silenciada só será criada se a avaliação auditiva confirmar que o som prejudica a apresentação. Até que isso seja feito, o projeto deve ser apresentado como **protótipo funcional conforme relato da equipe, com documentação técnica em consolidação**.
