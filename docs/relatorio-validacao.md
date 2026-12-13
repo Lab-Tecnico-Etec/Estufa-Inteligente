@@ -39,7 +39,7 @@ Para completar a validação quantitativa, anexar quando disponíveis:
 
 ## 6. Conclusão
 
-O funcionamento bem-sucedido está registrado conforme relato explícito da equipe. A documentação técnica está organizada, mas a validação quantitativa continua pendente. A apresentação pública também permanece incompleta até que uma cópia sem faixa de áudio seja gerada, verificada e publicada. Nenhum resultado numérico foi estimado ou inventado.
+O funcionamento bem-sucedido está registrado conforme relato explícito da equipe. A documentação técnica está organizada e os scripts de mídia passaram por revisão estática adicional, mas a validação quantitativa continua pendente. A apresentação pública também permanece incompleta até que uma cópia sem faixa de áudio seja gerada, verificada e publicada. Nenhum resultado numérico foi estimado ou inventado.
 
 ## 7. Limites do relatório
 
