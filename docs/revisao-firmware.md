@@ -7,7 +7,7 @@
 
 ## Resultado executivo
 
-O firmware apresenta uma estrutura compreensível para um protótipo educacional: leitura média do sensor de solo, leitura do DHT11, histerese de irrigação, limite de tempo da bomba, intervalo mínimo entre acionamentos e sinalização por LEDs/buzzer.
+O firmware apresenta uma estrutura compreensível para um protótipo educacional: leitura média do sensor de solo, leitura do DHT11, histerese de irrigação, limite de tempo da bomba, intervalo mínimo entre acionamentos e sinalização por LEDs/Serial. O buzzer está explicitamente silenciado.
 
 Foram identificados pontos que precisam ser decididos/documentados antes de considerar o comportamento fechado para uma demonstração pública ou reprodução por terceiros. Nenhum deles foi corrigido nesta revisão para preservar o firmware original informado pela equipe.
 
@@ -23,7 +23,7 @@ Foram identificados pontos que precisam ser decididos/documentados antes de cons
 
 ### 2. Falha do DHT11 sinaliza, mas não bloqueia a irrigação
 
-**Evidência no código:** `falhaDHT` ativa LEDs/buzzer e altera a mensagem de estado, porém a condição de acionamento da bomba verifica `!falhaSolo` e `!alarmeBomba`, não verifica `!falhaDHT`.
+**Evidência no código:** `falhaDHT` ativa os LEDs e altera a mensagem de estado (o buzzer está silenciado no firmware atual), porém a condição de acionamento da bomba verifica `!falhaSolo` e `!alarmeBomba`, não verifica `!falhaDHT`.
 
 **Efeito:** a irrigação automática pode continuar mesmo sem temperatura/umidade do ar disponíveis.
 
