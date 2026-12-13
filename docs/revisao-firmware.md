@@ -71,7 +71,7 @@ A tabela resume a prioridade efetiva das condições no bloco de controle da bom
 | Falha do DHT11 | Não altera diretamente a decisão da bomba | LED vermelho e mensagem Serial; dados ambientais omitidos |
 | Buzzer | Não emite sinal sonoro | Mantido em LOW e `noTone()` |
 
-**Prioridade importante:** se a bomba está ligada e, no mesmo ciclo, o solo atinge o limiar úmido, o bloco de desligamento por umidade tem prioridade sobre o limite máximo de tempo, pois é testado primeiro no encadeamento `if / else if`. Nesse caso, o alarme de tempo máximo não é ativado naquele ciclo.
+**Prioridade importante:** o timeout é testado primeiro no encadeamento `if / else if`. Se a bomba está ligada e, no mesmo ciclo, tanto o tempo >= 30.000 ms quanto o solo >= 60% forem verdadeiros, o firmware ativa `alarmeBomba` e desliga a bomba pelo timeout. O desligamento por umidade só é avaliado quando a condição de timeout é falsa.
 
 **Recuperação:** falha de solo é limpa quando a leitura volta à faixa válida. Falha DHT é limpa quando ambas as leituras deixam de ser NaN. O alarme de tempo máximo, diferentemente dessas falhas, não possui recuperação automática.
 
@@ -96,7 +96,7 @@ Todos permanecem **não executados** até que haja registro de bancada/simulaç�
 
 ## Verificações adicionais do fluxo de controle
 
-- **Prioridade da parada:** a condição de solo úmido é avaliada antes do timeout no mesmo ciclo. Se ambas forem verdadeiras quando o bloco for executado, a bomba desliga por umidade e o alarme de tempo máximo não é ativado naquele ciclo.
+- **Prioridade da parada:** o timeout é avaliado antes da condição de solo úmido. Se ambos os critérios forem verdadeiros no mesmo ciclo, o firmware ativa o alarme de tempo máximo e desliga a bomba por timeout.
 - **Atualização do timeout:** a verificação ocorre somente após o intervalo de leitura, a média das amostras do solo e as leituras do DHT11. O tempo nominal de 30.000 ms não constitui corte temporal rígido nem proteção elétrica independente.
 - **Indicação dos LEDs:** a saída vermelha é ativada quando a bomba está ligada ou qualquer uma das flags de falha/alarme está ativa. Assim, a cor vermelha não identifica isoladamente qual condição ocorreu; a mensagem Serial é necessária para distinguir o estado.
 - **Mensagem de estado Serial:** a ordem de prioridade exibida é falha de solo, falha DHT, alarme da bomba, irrigação e espera. Se houver mais de uma condição simultânea, somente a primeira correspondente será impressa como estado principal.
