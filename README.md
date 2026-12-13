@@ -137,7 +137,7 @@ Sensor DHT11 ──────────────┘        │
 3. O valor é convertido em percentual usando a calibração configurada: **800 = seco** e **350 = úmido**.
 4. Quando a umidade calculada fica em **30% ou menos**, o firmware pode iniciar a irrigação, desde que as condições de bloqueio estejam liberadas.
 5. A bomba é desligada quando a umidade atinge **60% ou mais**.
-6. O sistema limita o acionamento contínuo da bomba a **30 segundos** e aplica intervalo de segurança de **60 segundos** após o desligamento.
+6. O firmware usa **30 segundos como limite nominal** de acionamento contínuo: a verificação ocorre no ciclo de leitura, depois das leituras dos sensores, e pode desligar a bomba após esse marco. Após o desligamento, aplica intervalo de segurança nominal de **60 segundos**.
 7. LEDs indicam estados e condições de falha; mensagens são enviadas pela Serial. O buzzer permanece silenciado no firmware atual.
 
 ### Parâmetros configurados
@@ -181,7 +181,7 @@ O firmware completo está disponível no repositório:
 
 A equipe relatou que o protótipo funcionou perfeitamente. Esse é um relato da equipe, não uma certificação nem uma validação independente.
 
-Ainda não foram publicados resultados numéricos rastreáveis de leituras, ciclos de irrigação ou ensaios ambientais. A [matriz de testes](docs/revisao-firmware.md#matriz-de-testes-recomendada) lista os cenários que precisam ser verificados e registrados.
+Ainda não foram publicados resultados numéricos rastreáveis de leituras, ciclos de irrigação ou ensaios ambientais. A [matriz de testes T01–T14](docs/plano-ensaios-quantitativos-proteus.md) lista os cenários que precisam ser verificados e registrados.
 
 ### Pontos de atenção identificados na revisão do código
 
