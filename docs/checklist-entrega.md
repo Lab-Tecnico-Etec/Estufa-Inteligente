@@ -14,7 +14,7 @@ Este checklist separa apresentação pública, validação técnica e prontidão
 | P03 | Vídeo público não expõe vozes de terceiros | MP4 derivado publicado e FFprobe sem stream de áudio | Pendente |
 | P04 | Inventário corresponde aos arquivos publicados | `docs/inventario-midias.md` comparado à árvore Git | Conferido em 13/12/2026: 7 JPEGs e nenhum MP4 na branch |
 | P05 | Equipe e atribuições não são inventadas | Cadastro institucional citado; atribuições não confirmadas omitidas | Concluído |
-| P06 | Evidências existentes não são sobrescritas acidentalmente durante publicação | Script compara SHA-256 em colisões de nome, rejeita nomes duplicados no ZIP e interrompe se o conteúdo divergir | Revisão estática concluída; execução PowerShell pendente |
+| P06 | Evidências existentes não são sobrescritas acidentalmente durante publicação | Script compara SHA-256 em colisões de nome, rejeita nomes duplicados no ZIP e interrompe se o conteúdo divergir | Revisão estática atualizada em 13/12/2026: valida caminhos do ZIP antes da extração, rejeita traversal/absolutos/streams alternativos/links simbólicos e arquivos fora de JPEG/MP4; compara SHA-256 e não sobrescreve conteúdo divergente. Execução PowerShell pendente |
 
 ## 2. Firmware e documentação técnica
 
