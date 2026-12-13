@@ -12,7 +12,7 @@
 
 ---
 
-> **Estado do projeto:** protótipo montado e funcionamento relatado como satisfatório pela equipe. A documentação técnica e a relação nominal dos cinco integrantes estão publicadas. A galeria de fotos e vídeo permanece pendente de publicação dos arquivos binários.
+> **Estado do projeto:** protótipo montado e funcionamento relatado como satisfatório pela equipe. A documentação técnica e a relação nominal dos cinco integrantes estão publicadas. As sete fotografias e o vídeo original já estão publicados em `evidencias/fotos/` e `evidencias/videos/`.
 
 ## 🌿 Sobre o projeto
 
@@ -33,10 +33,42 @@ O objetivo é demonstrar, em uma montagem física, como sensores, lógica embarc
 A galeria abaixo é atualizada automaticamente pelo script de publicação. As imagens são exibidas diretamente no README e os vídeos ficam disponíveis para abrir no GitHub.
 
 <!-- GALERIA-ESTUFA-INICIO -->
-*As fotos e os vídeos serão exibidos aqui assim que o script de publicação for executado.*
+### Fotografias do protótipo
+
+**WhatsApp Image 2026-12-03 at 18.39.18 (1).jpeg**
+
+![WhatsApp Image 2026-12-03 at 18.39.18 (1).jpeg](evidencias/fotos/WhatsApp%20Image%202026-12-03%20at%2018.39.18%20%281%29.jpeg)
+
+**WhatsApp Image 2026-12-03 at 18.39.18.jpeg**
+
+![WhatsApp Image 2026-12-03 at 18.39.18.jpeg](evidencias/fotos/WhatsApp%20Image%202026-12-03%20at%2018.39.18.jpeg)
+
+**WhatsApp Image 2026-12-03 at 18.45.33.jpeg**
+
+![WhatsApp Image 2026-12-03 at 18.45.33.jpeg](evidencias/fotos/WhatsApp%20Image%202026-12-03%20at%2018.45.33.jpeg)
+
+**WhatsApp Image 2026-12-03 at 21.48.03 (1).jpeg**
+
+![WhatsApp Image 2026-12-03 at 21.48.03 (1).jpeg](evidencias/fotos/WhatsApp%20Image%202026-12-03%20at%2021.48.03%20%281%29.jpeg)
+
+**WhatsApp Image 2026-12-03 at 21.48.03.jpeg**
+
+![WhatsApp Image 2026-12-03 at 21.48.03.jpeg](evidencias/fotos/WhatsApp%20Image%202026-12-03%20at%2021.48.03.jpeg)
+
+**WhatsApp Image 2026-12-03 at 21.48.04 (1).jpeg**
+
+![WhatsApp Image 2026-12-03 at 21.48.04 (1).jpeg](evidencias/fotos/WhatsApp%20Image%202026-12-03%20at%2021.48.04%20%281%29.jpeg)
+
+**WhatsApp Image 2026-12-03 at 21.48.04.jpeg**
+
+![WhatsApp Image 2026-12-03 at 21.48.04.jpeg](evidencias/fotos/WhatsApp%20Image%202026-12-03%20at%2021.48.04.jpeg)
+
+### Vídeo de demonstração
+
+- [Assistir ao vídeo original (MP4)](evidencias/videos/WhatsApp%20Video%202026-12-03%20at%2018.45.33.mp4)
 <!-- GALERIA-ESTUFA-FIM -->
 
-**Pastas de evidências:** [fotografias](evidencias/fotos/) · [vídeos](evidencias/videos/) · [inventário completo](docs/inventario-midias.md).
+**Pastas de evidências:** [7 fotografias](evidencias/fotos/) · [vídeo original](evidencias/videos/) · [inventário completo](docs/inventario-midias.md).
 
 ## 👥 Equipe
 
@@ -161,7 +193,7 @@ Ainda não foram publicados resultados numéricos rastreáveis de leituras, cicl
 Esses pontos estão documentados para decisão da equipe; o firmware original foi preservado sem alteração funcional nesta revisão.
 
 ## 📚 Documentação e arquivos do projeto
-- [Script PowerShell para publicar as 7 fotos e 2 vídeos](scripts/publicar-midias.ps1) — valida o conteúdo do ZIP, copia os arquivos para as pastas de evidências, cria commit e envia para `main`.
+- [Script PowerShell para publicar as 7 fotos e o(s) vídeo(s) disponíveis](scripts/publicar-midias.ps1) — valida o conteúdo do ZIP, copia os arquivos para as pastas de evidências, cria commit e envia para `main`.
 - [Plano de ensaios quantitativos e simulação Proteus](docs/plano-ensaios-quantitativos-proteus.md) — protocolo, matriz T01–T12 e folha de medições; execução ainda pendente.
 
 | Documento | Conteúdo |
