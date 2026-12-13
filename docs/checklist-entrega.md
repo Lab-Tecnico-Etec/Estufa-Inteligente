@@ -1,6 +1,6 @@
 # Checklist de entrega e critérios de aceite
 
-**Atualizado em:** 12/12/2026  
+**Atualizado em:** 13/12/2026  
 **Branch de referência:** `main`
 
 Este checklist separa apresentação pública, validação técnica e prontidão de release. Só marque um item como concluído quando houver arquivo, registro ou evidência verificável no repositório.
@@ -12,7 +12,7 @@ Este checklist separa apresentação pública, validação técnica e prontidão
 | P01 | README apresenta objetivo, arquitetura, funcionamento e limitações sem alegações não comprovadas | `README.md` revisado | Concluído |
 | P02 | Sete fotografias existem e estão referenciadas | Arquivos em `evidencias/fotos/` e links relativos | Publicadas; conferência visual final pendente |
 | P03 | Vídeo público não expõe vozes de terceiros | MP4 derivado publicado e FFprobe sem stream de áudio | Pendente |
-| P04 | Inventário corresponde aos arquivos publicados | `docs/inventario-midias.md` comparado à árvore Git | Conferido em 12/12/2026: 7 JPEGs e nenhum MP4 na branch |
+| P04 | Inventário corresponde aos arquivos publicados | `docs/inventario-midias.md` comparado à árvore Git | Conferido em 13/12/2026: 7 JPEGs e nenhum MP4 na branch |
 | P05 | Equipe e atribuições não são inventadas | Cadastro institucional citado; atribuições não confirmadas omitidas | Concluído |
 | P06 | Evidências existentes não são sobrescritas acidentalmente durante publicação | Script compara SHA-256 em colisões de nome, rejeita nomes duplicados no ZIP e interrompe se o conteúdo divergir | Revisão estática concluída; execução PowerShell pendente |
 
