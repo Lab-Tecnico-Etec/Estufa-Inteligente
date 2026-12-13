@@ -28,6 +28,7 @@ O repositório público reúne firmware, sete fotografias, documentação de har
 - [x] Hardware-base e esquema SVG esclarecem que D4 é uma saída reservada/silenciada e que a presença física do buzzer não foi confirmada.
 - [x] Esquema SVG revisado para destacar o caráter preliminar, identificar sinais como associações lógicas (não fios físicos) e representar relé–carga como relação funcional tracejada.
 - [x] Checklist de entrega com critérios verificáveis e gates de release.
+- [x] Inventário de mídias comparado à árvore Git: sete JPEGs listados e nenhum MP4 publicado; P04 conferido para o estado atual.
 
 ## Pendências reais
 
