@@ -47,9 +47,7 @@ bool falhaSolo = false;
 bool falhaDHT = false;
 bool alarmeBomba = false;
 
-// CONTROLE DA SIRENE
-unsigned long tempoSirene = 0;
-bool tomAgudo = false;
+// AUDIO DESATIVADO: o buzzer permanece em silencio.
 
 // ==========================================
 // LEITURA DO SENSOR DE SOLO
@@ -104,32 +102,14 @@ void atualizarLeds() {
 }
 
 // ==========================================
-// CONTROLE DA SIRENE
+// CONTROLE SONORO
 // ==========================================
 
-void controlarSirene() {
-
-  if (falhaSolo || falhaDHT || alarmeBomba) {
-
-    unsigned long agora = millis();
-
-    if (agora - tempoSirene >= 400) {
-
-      tempoSirene = agora;
-
-      if (tomAgudo) {
-        tone(PINO_BUZZER, 3000);
-      } else {
-        tone(PINO_BUZZER, 1500);
-      }
-
-      tomAgudo = !tomAgudo;
-    }
-
-  } else {
-
-    noTone(PINO_BUZZER);
-  }
+// Sinalizacao sonora desativada por solicitacao.
+// Os alertas continuam sendo indicados pelos LEDs e pelo Serial.
+void silenciarBuzzer() {
+  noTone(PINO_BUZZER);
+  digitalWrite(PINO_BUZZER, LOW);
 }
 
 // ==========================================
@@ -211,9 +191,8 @@ void loop() {
 
   unsigned long agora = millis();
 
-  // CONTROLE DA SIRENE
-  // Funciona mesmo fora do intervalo de leitura
-  controlarSirene();
+  // Mantem o buzzer desativado; alertas permanecem visuais/seriais.
+  silenciarBuzzer();
 
   if (agora - tempoAnterior >= INTERVALO_LEITURA) {
 
