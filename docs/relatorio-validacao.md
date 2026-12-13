@@ -21,7 +21,7 @@ A equipe informou que **o projeto funcionou perfeitamente**. O resultado é regi
 
 ## 4. Comportamento especificado no firmware
 
-O código define leitura do sensor de solo a cada 2 segundos, média de dez amostras, leitura do DHT11, acionamento de irrigação com limiar de solo seco de 30%, desligamento ao atingir 60%, limite de 30 segundos por acionamento e intervalo de segurança de 60 segundos. O firmware atual mantém os alertas sonoros desativados; as indicações de estado e falha são visuais e seriais.
+O código define leitura do sensor de solo a cada 2 segundos, média de dez amostras, leitura do DHT11, acionamento de irrigação com limiar de solo seco de 30%, desligamento ao atingir 60%, limite de 30 segundos por acionamento e intervalo de segurança de 60 segundos. O firmware atual mantém os alertas sonoros desativados; as indicações de estado e falha são visuais (LEDs) e seriais.
 
 Esses parâmetros são valores programados no firmware recebido, não medições experimentais.
 
