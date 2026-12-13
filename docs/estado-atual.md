@@ -25,6 +25,7 @@ O repositório público reúne firmware, sete fotografias, documentação de har
 - [x] Issue de acompanhamento atualizada.
 - [x] Scripts de mídia revisados estaticamente: validação de vídeo/áudio, proteção contra sobrescrita e pré-condições de publicação.
 - [x] Script de publicação reforçado para não sobrescrever evidências existentes com mesmo nome e conteúdo diferente (comparação SHA-256); arquivos idênticos são reutilizados.
+- [x] Script de publicação reforçado para rejeitar nomes de mídia duplicados em subpastas diferentes do ZIP, evitando colisão de destino e sobrescrita durante a cópia.
 - [x] Hardware-base e esquema SVG esclarecem que D4 é uma saída reservada/silenciada e que a presença física do buzzer não foi confirmada.
 - [x] Esquema SVG revisado para destacar o caráter preliminar, identificar sinais como associações lógicas (não fios físicos) e representar relé–carga como relação funcional tracejada.
 - [x] Checklist de entrega com critérios verificáveis e gates de release.
