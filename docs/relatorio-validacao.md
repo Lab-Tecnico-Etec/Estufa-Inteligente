@@ -9,36 +9,37 @@
 
 ## 2. Resultado informado pela equipe
 
-A equipe informou que **o projeto funcionou perfeitamente**. O resultado é registrado como declaração da equipe responsável pelo desenvolvimento e demonstração do protótipo.
+A equipe informou que **o projeto funcionou perfeitamente**. O resultado é registrado como declaração da equipe responsável pelo desenvolvimento e demonstração do protótipo, sem ser tratado como certificação ou validação independente.
 
 ## 3. Evidências disponíveis
 
 - Código-fonte Arduino recebido e publicado neste repositório.
-- [Sete fotografias publicadas](../evidencias/fotos/), mostrando a maquete da estufa e a montagem eletrônica em protoboard.
-- [Vídeo original publicado](../evidencias/videos/WhatsApp%20Video%202026-12-03%20at%2018.45.33.mp4); a cópia sem áudio ainda não está publicada.
-- Inventário e observações visuais em [inventario-midias.md](inventario-midias.md).
+- [Sete fotografias publicadas](../evidencias/fotos/), mostrando a maquete e a montagem eletrônica.
+- O vídeo original foi removido da branch pública porque contém vozes de terceiros.
+- A cópia sem áudio ainda não foi gerada nem publicada; não há atualmente vídeo público de demonstração.
+- Inventário e política de privacidade em [inventario-midias.md](inventario-midias.md).
 
 ## 4. Comportamento especificado no firmware
 
-O código define leitura do sensor de solo a cada 2 segundos, média de dez amostras, leitura do DHT11, acionamento de irrigação com limiar de solo seco de 30%, desligamento ao atingir 60%, limite de 30 segundos por acionamento e intervalo de segurança de 60 segundos. Também define indicação por LEDs e alarme sonoro para falhas.
+O código define leitura do sensor de solo a cada 2 segundos, média de dez amostras, leitura do DHT11, acionamento de irrigação com limiar de solo seco de 30%, desligamento ao atingir 60%, limite de 30 segundos por acionamento e intervalo de segurança de 60 segundos. O firmware atual mantém os alertas sonoros desativados; as indicações de estado e falha são visuais e seriais.
 
-Esses parâmetros são os valores programados no firmware recebido; não devem ser confundidos com medições experimentais.
+Esses parâmetros são valores programados no firmware recebido, não medições experimentais.
 
 ## 5. Dados de ensaio ainda não recebidos
 
 Para completar a validação quantitativa, anexar quando disponíveis:
 
-- Tabela de leituras do sensor de solo em condições secas e úmidas.
+- Leituras brutas do sensor de solo em condições secas e úmidas.
 - Temperatura e umidade do ar observadas.
-- Quantidade de ciclos de irrigação executados durante os testes.
+- Quantidade de ciclos de irrigação executados.
 - Duração real de cada acionamento da bomba.
-- Médias, mínimo, máximo e condições ambientais das medições.
+- Médias, mínimo, máximo e condições ambientais.
 - Registro de falhas simuladas e resposta do sistema.
 - Data, local, responsáveis e procedimento dos ensaios.
 
 ## 6. Conclusão
 
-O funcionamento bem-sucedido está registrado conforme relato explícito da equipe. A documentação técnica está em andamento e poderá ser ampliada com dados de teste, circuito Proteus e confirmação das ligações físicas. As sete fotografias e o vídeo original já estão publicados; isso documenta a montagem e a demonstração, mas não comprova por si só os resultados quantitativos. Nenhum resultado numérico foi estimado ou inventado.
+O funcionamento bem-sucedido está registrado conforme relato explícito da equipe. A documentação técnica está organizada, mas a validação quantitativa continua pendente. A apresentação pública também permanece incompleta até que uma cópia sem faixa de áudio seja gerada, verificada e publicada. Nenhum resultado numérico foi estimado ou inventado.
 
 ## 7. Limites do relatório
 
