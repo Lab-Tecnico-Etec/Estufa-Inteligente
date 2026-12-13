@@ -53,7 +53,13 @@ try {
     Expand-Archive -LiteralPath $ZipFullPath -DestinationPath $Temp
 
     $Files = @(Get-ChildItem -LiteralPath $Temp -Recurse -File)
-    $Unsupported = @($Files | Where-Object { $_.Extension -notmatch '^\.(jpg|jpeg|mp4)
+    $Unsupported = @($Files | Where-Object { $_.Extension -notmatch '^\.(jpg|jpeg|mp4)$' })
+    if ($Unsupported.Count -gt 0) {
+        $Names = ($Unsupported | ForEach-Object { $_.FullName }) -join ", "
+        throw "O ZIP contém arquivos não permitidos: $Names. Use somente JPEG e, opcionalmente, um MP4 derivado."
+    }
+    $Photos = @($Files | Where-Object { $_.Extension -match '^\.(jpg|jpeg)$' } | Sort-Object Name)
+    $Videos = @($Files | Where-Object { $_.Extension -match '^\.mp4$' } | Sort-Object Name)
     # Impede colisões de nomes vindas de subpastas diferentes do ZIP.
     foreach ($Group in @(
         @{ Label = "fotos"; Items = $Photos },
