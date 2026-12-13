@@ -5,7 +5,7 @@
 
 ## D01 — Recuperação após tempo máximo da bomba
 
-**Comportamento atual:** ao atingir 30 segundos, o firmware desliga a bomba e ativa `alarmeBomba`. O alarme não é limpo durante a execução; um reset é necessário para liberar novo acionamento.
+**Comportamento atual:** o firmware verifica o limite nominal de 30.000 ms no ciclo de leitura, após a amostragem do solo e a leitura do DHT11. O desligamento pode ocorrer depois desse marco. Quando a condição é detectada, a bomba é desligada e `alarmeBomba` é ativado; o alarme não é limpo durante a execução e um reset é necessário para liberar novo acionamento.
 
 - [ ] A — Manter bloqueio até reinicialização e documentar procedimento de reset.
 - [ ] B — Permitir reconhecimento manual após inspeção do sistema.
