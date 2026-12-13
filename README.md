@@ -207,6 +207,7 @@ Esses pontos estão documentados para decisão da equipe; o firmware original fo
 | [Estado atual](docs/estado-atual.md) | Entregas, limitações e próximas etapas |
 | [Checklist de entrega](docs/checklist-entrega.md) | Critérios de aceite, segurança e gates para release 1.0.0 |
 | [Decisões técnicas pendentes](docs/decisoes-tecnicas-pendentes.md) | Registro de aprovação das políticas de falha e calibração |
+| [Plano operacional de fechamento](docs/fechamento-operacional-pendencias.md) | Dependências externas e critérios objetivos para encerrar apresentação e validação |
 | [Plano de ensaios / Proteus](docs/plano-ensaios-quantitativos-proteus.md) | Procedimento de testes físicos e simulação |
 | [Issue de consolidação](https://github.com/Lab-Tecnico-Etec/Estufa-Inteligente/issues/1) | Acompanhamento das pendências |
 
