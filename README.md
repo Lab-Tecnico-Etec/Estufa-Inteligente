@@ -113,7 +113,7 @@ Sensor DHT11 ──────────────┘        │
 |---|---:|---|
 | Sensor de umidade do solo | A0 | Leitura analógica do solo |
 | DHT11 | D2 | Temperatura e umidade do ar |
-| Buzzer | D4 | Saída reservada; sinalização sonora desativada no firmware atual |
+| Saída reservada para buzzer (componente não confirmado) | D4 | Mantida silenciada no firmware público atual |
 | LED verde | D5 | Sinalização de estado |
 | LED vermelho | D6 | Sinalização de alerta/falha |
 | Módulo relé | D7 | Controle da bomba |
