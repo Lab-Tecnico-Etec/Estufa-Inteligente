@@ -25,7 +25,7 @@ O objetivo é demonstrar, em uma montagem física, como sensores, lógica embarc
 - Monitoramento analógico da umidade do solo.
 - Monitoramento de temperatura e umidade do ar.
 - Irrigação automática com limiares de acionamento e desligamento distintos.
-- Sinalização visual e sonora de estados e falhas.
+- Sinalização visual e serial de estados e falhas; o buzzer está desativado no firmware atual.
 - Proteção por tempo máximo de acionamento da bomba e intervalo mínimo entre ciclos.
 
 ## 📸 Demonstração e galeria
@@ -96,7 +96,7 @@ Sensor de umidade do solo ─┐
 Sensor DHT11 ──────────────┘        │
                                     ├─> LED verde
                                     ├─> LED vermelho
-                                    └─> Buzzer
+                                    └─> Buzzer (desativado no firmware atual)
 ```
 
 ### Esquema lógico
@@ -113,7 +113,7 @@ Sensor DHT11 ──────────────┘        │
 |---|---:|---|
 | Sensor de umidade do solo | A0 | Leitura analógica do solo |
 | DHT11 | D2 | Temperatura e umidade do ar |
-| Buzzer | D4 | Sinalização sonora |
+| Buzzer | D4 | Saída reservada; sinalização sonora desativada no firmware atual |
 | LED verde | D5 | Sinalização de estado |
 | LED vermelho | D6 | Sinalização de alerta/falha |
 | Módulo relé | D7 | Controle da bomba |
@@ -124,7 +124,7 @@ Sensor DHT11 ──────────────┘        │
 - Sensor analógico de umidade do solo.
 - Sensor DHT11.
 - Módulo relé (acionamento ativo em LOW no firmware).
-- Buzzer.
+- Buzzer (instalado/previsto, mas sem acionamento no firmware público atual).
 - LED verde e LED vermelho.
 - Bomba e alimentação compatíveis com a montagem física.
 
@@ -138,7 +138,7 @@ Sensor DHT11 ──────────────┘        │
 4. Quando a umidade calculada fica em **30% ou menos**, o firmware pode iniciar a irrigação, desde que as condições de bloqueio estejam liberadas.
 5. A bomba é desligada quando a umidade atinge **60% ou mais**.
 6. O sistema limita o acionamento contínuo da bomba a **30 segundos** e aplica intervalo de segurança de **60 segundos** após o desligamento.
-7. LEDs e buzzer indicam estados e condições de falha.
+7. LEDs indicam estados e condições de falha; mensagens são enviadas pela Serial. O buzzer permanece silenciado no firmware atual.
 
 ### Parâmetros configurados
 
@@ -193,7 +193,7 @@ Ainda não foram publicados resultados numéricos rastreáveis de leituras, cicl
 Esses pontos estão documentados para decisão da equipe; o firmware original foi preservado sem alteração funcional nesta revisão.
 
 ## 📚 Documentação e arquivos do projeto
-- [Script PowerShell para publicar fotos e vídeos já verificados](scripts/publicar-midias.ps1) · [Script para gerar MP4 sem faixa de áudio](scripts/gerar-video-sem-audio.ps1) — valida o conteúdo do ZIP, copia os arquivos para as pastas de evidências, cria commit e envia para `main`.
+- [Script de publicação de mídias](scripts/publicar-midias.ps1) — valida que qualquer MP4 não contenha áudio antes de permitir o envio. [Script de exportação sem áudio](scripts/gerar-video-sem-audio.ps1) — gera o derivado silenciado e verifica a ausência de faixa de áudio.
 - [Plano de ensaios quantitativos e simulação Proteus](docs/plano-ensaios-quantitativos-proteus.md) — protocolo, matriz T01–T12 e folha de medições; execução ainda pendente.
 - [Registro de decisões técnicas pendentes](docs/decisoes-tecnicas-pendentes.md) — decisões da equipe necessárias antes de modificar a lógica do firmware.
 
