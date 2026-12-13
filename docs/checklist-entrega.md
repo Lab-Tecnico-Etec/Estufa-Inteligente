@@ -12,7 +12,7 @@ Este checklist separa apresentação pública, validação técnica e prontidão
 | P01 | README apresenta objetivo, arquitetura, funcionamento e limitações sem alegações não comprovadas | `README.md` revisado | Concluído |
 | P02 | Sete fotografias existem e estão referenciadas | Arquivos em `evidencias/fotos/` e links relativos | Publicadas; conferência visual final pendente |
 | P03 | Vídeo público não expõe vozes de terceiros | MP4 derivado publicado e FFprobe sem stream de áudio | Pendente |
-| P04 | Inventário corresponde aos arquivos publicados | `docs/inventario-midias.md` comparado à árvore Git | Pendente de conferência final após vídeo |
+| P04 | Inventário corresponde aos arquivos publicados | `docs/inventario-midias.md` comparado à árvore Git | Conferido em 12/12/2026: 7 JPEGs e nenhum MP4 na branch |
 | P05 | Equipe e atribuições não são inventadas | Cadastro institucional citado; atribuições não confirmadas omitidas | Concluído |
 | P06 | Evidências existentes não são sobrescritas acidentalmente durante publicação | Script compara SHA-256 em colisões de nome e interrompe se o conteúdo divergir | Revisão estática concluída; execução PowerShell pendente |
 
@@ -35,7 +35,7 @@ Este checklist separa apresentação pública, validação técnica e prontidão
 - [ ] Original mantido sob guarda privada pela equipe.
 - [ ] Derivado sem áudio verificado com FFprobe antes da publicação.
 - [ ] Alimentação da bomba, corrente, tensão, relé, isolamento e proteção confirmados antes de energizar.
-- [ ] Esquema lógico não apresentado como instrução elétrica definitiva.
+- [x] Esquema lógico identificado como preliminar e não utilizável como instrução elétrica definitiva.
 
 ## 4. Critérios para versão 1.0.0
 
