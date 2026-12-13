@@ -62,7 +62,7 @@ Preencher os campos de resultado somente após executar cada ensaio. Repetir cad
 | T04 | Manter condição entre 30% e 60% | Manter estado anterior (histerese) | Média A0, %, estado do relé | Não executado |
 | T05 | Simular leitura de solo <= 5 | Declarar falha e desligar bomba se ativa | Média A0, estado do relé, sinalização | Não executado |
 | T06 | Simular leitura de solo >= 1018 | Declarar falha e desligar bomba se ativa | Média A0, estado do relé, sinalização | Não executado |
-| T07 | Provocar falha/desconexão do DHT11 | Sinalizar falha e omitir dados ambientais | Mensagens seriais e LEDs (buzzer desativado) | Não executado |
+| T07 | Provocar falha/desconexão do DHT11 | Sinalizar por LEDs/Serial e omitir dados ambientais | Mensagens seriais e LEDs (buzzer desativado) | Não executado |
 | T08 | Manter irrigação sem atingir 60% | Desligar ao atingir 30.000 ms e alarmar | Duração real do acionamento | Não executado |
 | T09 | Após desligamento, manter solo seco | Não reiniciar antes de 60.000 ms | Tempo entre desligamento e novo acionamento | Não executado |
 | T10 | Normalizar sensor após falha | Exibir recuperação e limpar falha de solo | Leitura e tempo de recuperação | Não executado |
