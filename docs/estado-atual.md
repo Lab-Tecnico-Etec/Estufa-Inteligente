@@ -1,63 +1,64 @@
 # Estado atual do projeto
 
-**Atualizado em:** 12/12/2026  
+**Atualizado em:** 13/12/2026  
 **Repositório:** [Lab-Tecnico-Etec/Estufa-Inteligente](https://github.com/Lab-Tecnico-Etec/Estufa-Inteligente)  
 **Branch principal:** `main`
 
-## Resumo
+## Resumo executivo
 
-O repositório está público e contém o firmware Arduino, documentação-base de hardware, esquema lógico SVG, inventário de mídias, relatório de validação e revisão estática do firmware. A equipe informou que o protótipo funcionou perfeitamente; essa informação está registrada como relato, sem ser apresentada como certificação ou medição independente.
+O repositório público reúne firmware, sete fotografias, documentação de hardware, esquema lógico preliminar, revisão estática e protocolos de validação. A equipe relatou funcionamento satisfatório do protótipo. Esse relato não substitui medições nem testes independentes.
 
-## Entregas já publicadas
+**Privacidade do vídeo:** o MP4 original com vozes de terceiros foi removido da branch pública. A cópia sem áudio ainda não foi gerada nem publicada. O original deve permanecer sob guarda privada da equipe.
 
-- [x] Repositório público dedicado ao projeto.
-- [x] README com visão geral, pinagem, funcionamento programado, segurança e links de documentação.
+## Entregas publicadas
+
+- [x] Repositório público e README de apresentação.
 - [x] Firmware original em `firmware/estufa_inteligente.ino`.
+- [x] Sete fotografias JPEG em `evidencias/fotos/`.
+- [x] Composição nominal da equipe conferida no cadastro institucional.
 - [x] Mapeamento de hardware derivado do firmware.
-- [x] Diagrama lógico SVG, identificado como preliminar.
-- [x] Inventário das sete fotos e do vídeo original.
-- [x] Sete fotografias JPEG organizadas em `evidencias/fotos/`.
-- [x] Vídeo MP4 original organizado em `evidencias/videos/`.
-- [x] Relatório de validação com distinção entre relato da equipe e dados medidos.
-- [x] Revisão estática do firmware com pontos de atenção e matriz de testes.
-- [x] Issue de acompanhamento para concluir evidências e documentação.
-- [x] Registro formal das decisões técnicas pendentes criado em `docs/decisoes-tecnicas-pendentes.md`.
+- [x] Esquema lógico SVG, identificado como preliminar.
+- [x] Inventário de mídias e política de privacidade do vídeo.
+- [x] Revisão estática do firmware e matriz de testes.
+- [x] Registro de decisões técnicas pendentes.
+- [x] Protocolo de ensaios quantitativos e roteiro de simulação Proteus.
+- [x] Issue de acompanhamento atualizada.
 
-## Pendências de publicação e validação
+## Pendências reais
 
-- [x] Preservar o vídeo original com áudio; só criar derivado sem áudio se a avaliação confirmar que o som prejudica a apresentação.
-- [ ] Obter e publicar o arquivo Proteus, caso exista e seja disponibilizado.
-- [ ] Registrar leituras reais do sensor de solo e do DHT11.
+### Mídia e apresentação
+- [ ] Gerar cópia MP4 sem qualquer faixa de áudio a partir do original privado.
+- [ ] Verificar tecnicamente que o arquivo derivado não contém stream de áudio.
+- [ ] Publicar somente o derivado silenciado em `evidencias/videos/`.
+- [ ] Atualizar galeria e inventário após conferir o arquivo publicado.
+
+### Validação técnica
+- [ ] Obter arquivo Proteus original, caso exista.
+- [ ] Executar ensaios físicos e registrar leituras reais de solo e DHT11.
 - [ ] Registrar duração e quantidade dos ciclos de irrigação.
-- [ ] Confirmar alimentação, modelos dos módulos, bomba, bornes e conexões físicas.
-- [ ] Executar testes em bancada e registrar resultados por cenário.
-- [ ] Decidir a política de recuperação do alarme de tempo máximo e o tratamento da falha DHT11.
+- [ ] Confirmar modelos, alimentação, bomba, relé, bornes e conexões.
+- [ ] Executar a matriz de testes e anexar evidências.
+- [ ] Aprovar as decisões D01–D04 antes de alterar a lógica funcional do firmware.
 
-## Revisão estática: decisões pendentes
+## Revisão estática do firmware
 
-As escolhas necessárias foram organizadas em um [registro de decisões técnicas](decisoes-tecnicas-pendentes.md), sem alterar o firmware original.
-
-A revisão do código identificou:
-1. O alarme de tempo máximo permanece travado até reinicialização, pois não há limpeza de `alarmeBomba`.
+A análise do código identificou:
+1. O alarme de tempo máximo permanece travado até reinicialização.
 2. A falha DHT11 sinaliza, mas não bloqueia a irrigação.
-3. A porcentagem do solo ainda é impressa mesmo quando a leitura foi classificada como inválida.
-4. Os valores de calibração 800/350 precisam ser associados a medições na montagem real.
+3. A porcentagem do solo ainda é impressa mesmo quando a leitura é inválida.
+4. A calibração 800/350 precisa ser associada a medições reais.
 
-Esses pontos foram documentados sem alterar o comportamento do firmware. A equipe deve decidir as políticas antes de qualquer correção funcional.
+O firmware original foi preservado. Não foram declarados testes de compilação, bancada ou Proteus nesta atualização.
 
-## Equipe
+## Integridade das evidências
 
-A composição nominal publicada no README foi conferida no cadastro institucional `Lab-Tecnico-Etec/lab-central/equipe/README.md`. A lista representa a equipe informada pela organização; não foram atribuídas funções individuais sem confirmação.
+- Sete fotos estão publicadas e referenciadas na galeria.
+- O MP4 original foi removido da branch pública para evitar exposição de vozes de terceiros.
+- A versão sem áudio não está publicada.
+- A equipe informou que o protótipo funcionou perfeitamente; trata-se de relato, não de validação independente.
+- O esquema disponível é lógico, não um diagrama elétrico validado.
+- Fotos não permitem confirmar com segurança tensões, bornes, modelos e todas as conexões.
 
-## Limites e integridade das evidências
+## Critério para considerar a entrega concluída
 
-- O relato de funcionamento é uma declaração da equipe.
-- O esquema atual é lógico e não deve ser usado como diagrama elétrico de montagem.
-- Fotos não permitem confirmar com segurança todos os fios, modelos, tensões ou bornes.
-- Não foram inventados resultados experimentais.
-- A publicação dos binários foi confirmada na árvore da branch `main`, commit `f95f3d32c29dc8ff33bce176dde16afa9fb6e336`: 7 JPEGs em `evidencias/fotos/` e 1 MP4 original em `evidencias/videos/`. A galeria do README referencia as sete fotos e o vídeo.
-- O firmware foi preservado sem alterações funcionais nesta etapa.
-
-## Próximo marco
-
-O pacote público de apresentação está organizado: sete fotos e vídeo original removido da branch pública por privacidades, galeria do README e inventário corrigido. O próximo marco técnico é obter dados reais de ensaio, confirmar a montagem elétrica e decidir as políticas de falha antes de alterar o firmware. Como o vídeo contém áudio de outras pessoas, o MP4 original foi removido da branch pública. A equipe deve manter sua cópia em armazenamento privado; a versão destinada à apresentação pública deverá ser silenciada antes de ser publicada. Até que isso seja feito, o projeto deve ser apresentado como **protótipo funcional conforme relato da equipe, com documentação técnica em consolidação**.
+A apresentação pública só estará concluída quando o vídeo silenciado estiver publicado e conferido. A validação técnica só poderá ser encerrada com dados reais de ensaio, identificação elétrica e decisões aprovadas pela equipe. Não marcar itens como concluídos sem evidência verificável.
