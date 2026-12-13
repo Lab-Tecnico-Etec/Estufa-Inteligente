@@ -14,6 +14,7 @@ Este checklist separa apresentação pública, validação técnica e prontidão
 | P03 | Vídeo público não expõe vozes de terceiros | MP4 derivado publicado e FFprobe sem stream de áudio | Pendente |
 | P04 | Inventário corresponde aos arquivos publicados | `docs/inventario-midias.md` comparado à árvore Git | Pendente de conferência final após vídeo |
 | P05 | Equipe e atribuições não são inventadas | Cadastro institucional citado; atribuições não confirmadas omitidas | Concluído |
+| P06 | Evidências existentes não são sobrescritas acidentalmente durante publicação | Script compara SHA-256 em colisões de nome e interrompe se o conteúdo divergir | Revisão estática concluída; execução PowerShell pendente |
 
 ## 2. Firmware e documentação técnica
 
