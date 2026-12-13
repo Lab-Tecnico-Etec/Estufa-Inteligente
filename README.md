@@ -12,7 +12,7 @@
 
 ---
 
-> **Estado do projeto:** protótipo montado e funcionamento relatado como satisfatório pela equipe. A documentação técnica e a relação nominal dos cinco integrantes estão publicadas. As sete fotografias e o vídeo original já estão publicados em `evidencias/fotos/` e `evidencias/videos/`.
+> **Estado do projeto:** protótipo montado e funcionamento relatado como satisfatório pela equipe. A documentação técnica e a relação nominal dos cinco integrantes estão publicadas. As sete fotografias estão publicadas. O vídeo original contém vozes de terceiros e não deve ser divulgado; a versão pública será disponibilizada sem áudio.
 
 ## 🌿 Sobre o projeto
 
@@ -30,7 +30,7 @@ O objetivo é demonstrar, em uma montagem física, como sensores, lógica embarc
 
 ## 📸 Demonstração e galeria
 
-A galeria abaixo é atualizada automaticamente pelo script de publicação. As imagens são exibidas diretamente no README e os vídeos ficam disponíveis para abrir no GitHub.
+A galeria abaixo reúne as fotografias do protótipo. O vídeo de apresentação será disponibilizado em versão sem áudio para proteger a privacidade de terceiros.
 
 <!-- GALERIA-ESTUFA-INICIO -->
 ### Fotografias do protótipo
@@ -65,10 +65,10 @@ A galeria abaixo é atualizada automaticamente pelo script de publicação. As i
 
 ### Vídeo de demonstração
 
-- [Assistir ao vídeo original (MP4)](evidencias/videos/WhatsApp%20Video%202026-12-03%20at%2018.45.33.mp4)
+O vídeo original foi preservado como material interno, pois contém áudio de outras pessoas. **Não divulgar o arquivo original.** A versão pública sem áudio será adicionada aqui após a edição.
 <!-- GALERIA-ESTUFA-FIM -->
 
-**Pastas de evidências:** [7 fotografias](evidencias/fotos/) · [vídeo original](evidencias/videos/) · [inventário completo](docs/inventario-midias.md).
+**Evidências:** [7 fotografias](evidencias/fotos/) · [inventário completo](docs/inventario-midias.md).
 
 ## 👥 Equipe
 
