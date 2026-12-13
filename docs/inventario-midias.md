@@ -1,6 +1,6 @@
 # Inventário de mídias — Estufa Inteligente
 
-**Conferência da branch `main`:** 12/12/2026 — sete fotografias JPEG publicadas; nenhum arquivo MP4 presente em `evidencias/videos/`. O inventário descreve o estado atual do repositório; deverá ser atualizado novamente quando o derivado sem áudio for publicado.
+**Conferência da branch `main`:** 13/12/2026 — sete fotografias JPEG publicadas; nenhum arquivo MP4 presente em `evidencias/videos/`. O inventário descreve o estado atual do repositório; deverá ser atualizado novamente quando o derivado sem áudio for publicado.
 
 ## Pacote recebido
 
