@@ -57,6 +57,24 @@ O código controla um módulo relé pelo pino D7, ativo em LOW. Ele não informa
 
 **Ação necessária:** validar o circuito físico e registrar modelo e especificações dos componentes antes de publicar um esquema elétrico de montagem.
 
+## Comportamento por condição — leitura estática
+
+A tabela resume a prioridade efetiva das condições no bloco de controle da bomba. Ela descreve o código atual, não uma recomendação de segurança para instalação real.
+
+| Condição observada no ciclo | Ação sobre a bomba | Estado/sinalização |
+|---|---|---|
+| Leitura média do solo <= 5 ou >= 1018 | Desliga se estiver ligada; não inicia | Falha de solo; LED vermelho; mensagem Serial |
+| Solo válido e bomba ligada, umidade calculada >= 60% | Desliga | LED verde se não houver outra falha |
+| Bomba ligada e tempo decorrido >= 30.000 ms | Desliga e ativa bloqueio latched | LED vermelho; alarme permanece até reset |
+| Bomba desligada, solo válido e umidade calculada <= 30%, sem alarme | Liga se o intervalo de 60.000 ms permitir | LED vermelho |
+| Solo entre os limiares, sem condição de desligamento | Mantém o estado atual | Estado indicado pelos LEDs |
+| Falha do DHT11 | Não altera diretamente a decisão da bomba | LED vermelho e mensagem Serial; dados ambientais omitidos |
+| Buzzer | Não emite sinal sonoro | Mantido em LOW e `noTone()` |
+
+**Prioridade importante:** se a bomba está ligada e, no mesmo ciclo, o solo atinge o limiar úmido, o bloco de desligamento por umidade tem prioridade sobre o limite máximo de tempo, pois é testado primeiro no encadeamento `if / else if`. Nesse caso, o alarme de tempo máximo não é ativado naquele ciclo.
+
+**Recuperação:** falha de solo é limpa quando a leitura volta à faixa válida. Falha DHT é limpa quando ambas as leituras deixam de ser NaN. O alarme de tempo máximo, diferentemente dessas falhas, não possui recuperação automática.
+
 ## Matriz de testes recomendada
 
 | ID | Cenário | Resultado esperado a verificar |
