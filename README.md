@@ -124,7 +124,7 @@ Sensor DHT11 ──────────────┘        │
 - Sensor analógico de umidade do solo.
 - Sensor DHT11.
 - Módulo relé (acionamento ativo em LOW no firmware).
-- Buzzer (instalado/previsto, mas sem acionamento no firmware público atual).
+- Saída D4 reservada para buzzer; presença física e tipo do componente ainda não confirmados. A saída permanece silenciada no firmware público atual.
 - LED verde e LED vermelho.
 - Bomba e alimentação compatíveis com a montagem física.
 
