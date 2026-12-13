@@ -7,7 +7,7 @@
 
 ## Resultado executivo
 
-O firmware apresenta uma estrutura compreensível para um protótipo educacional: leitura média do sensor de solo, leitura do DHT11, histerese de irrigação, limite de tempo da bomba, intervalo mínimo entre acionamentos e sinalização por LEDs/Serial. O buzzer está explicitamente silenciado.
+O firmware apresenta uma estrutura compreensível para um protótipo educacional: leitura média do sensor de solo, leitura do DHT11, histerese de irrigação, limite de tempo da bomba, intervalo mínimo entre acionamentos e sinalização por LEDs/Serial. A saída D4 reservada para buzzer está explicitamente silenciada; a presença do componente físico não foi confirmada.
 
 Foram identificados pontos que precisam ser decididos/documentados antes de considerar o comportamento fechado para uma demonstração pública ou reprodução por terceiros. Nenhum deles foi corrigido nesta revisão para preservar o firmware original informado pela equipe.
 
@@ -69,7 +69,7 @@ A tabela resume a prioridade efetiva das condições no bloco de controle da bom
 | Bomba desligada, solo válido e umidade calculada <= 30%, sem alarme | Liga se o intervalo de 60.000 ms permitir | LED vermelho |
 | Solo entre os limiares, sem condição de desligamento | Mantém o estado atual | Estado indicado pelos LEDs |
 | Falha do DHT11 | Não altera diretamente a decisão da bomba | LED vermelho e mensagem Serial; dados ambientais omitidos |
-| Buzzer | Não emite sinal sonoro | Mantido em LOW e `noTone()` |
+| Saída D4 reservada para buzzer | Não emite sinal sonoro no firmware | Mantida em LOW e `noTone()`; componente físico não confirmado |
 
 **Prioridade importante:** o timeout é testado primeiro no encadeamento `if / else if`. Se a bomba está ligada e, no mesmo ciclo, tanto o tempo >= 30.000 ms quanto o solo >= 60% forem verdadeiros, o firmware ativa `alarmeBomba` e desliga a bomba pelo timeout. O desligamento por umidade só é avaliado quando a condição de timeout é falsa.
 
