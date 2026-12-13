@@ -38,6 +38,10 @@ Como o firmware usa divisão inteira em `map()` e depois `constrain()`, os ponto
 
 Essas faixas são cálculo estático a partir dos parâmetros e da aritmética inteira do firmware; não são medições do sensor físico. Valores inválidos (<=5 ou >=1018) continuam sendo tratados pela lógica de falha antes da decisão da bomba.
 
+### Precisão temporal do limite de 30 segundos
+
+O firmware verifica o tempo máximo dentro do ciclo periódico de leitura (2.000 ms), após a amostragem do solo e a leitura do DHT11. Portanto, 30.000 ms é o limite nominal configurado, não uma garantia de desligamento exatamente nesse instante. O ensaio T08 deve medir o tempo real entre o acionamento e o desligamento do relé e registrar a maior duração observada em repetições.
+
 ## 2. Instrumentos e preparação necessários
 
 - Protótipo montado com Arduino UNO, sensor de solo, DHT11, módulo de relé e bomba (ou carga de teste segura).
