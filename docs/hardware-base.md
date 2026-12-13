@@ -10,7 +10,7 @@ Diagrama visual: [abrir esquema lógico em SVG](esquema-logico-hardware.svg).
 |---|---:|---|---|
 | Sensor de umidade do solo | A0 | Entrada analógica | O firmware faz 10 leituras e calcula a média. |
 | DHT11 | D2 | Dados digitais | Biblioteca `DHT.h`; tipo configurado como DHT11. |
-| Buzzer/sirene | D4 | Saída digital | O pino está reservado no firmware; a presença e o tipo do componente físico precisam ser confirmados. O firmware público atual mantém a saída silenciada (`noTone()` e nível LOW). |
+| Saída D4 reservada (buzzer não confirmado) | D4 | Saída digital reservada | O firmware mantém a saída silenciada (`noTone()` e nível LOW); não há confirmação do componente físico nem de seu tipo. |
 | LED verde | D5 | Saída digital | Ligado no estado de espera sem falhas. |
 | LED vermelho | D6 | Saída digital | Ligado durante irrigação ou em condição de falha/alarme. |
 | Módulo relé | D7 | Saída digital | Acionamento ativo em nível LOW; desligado em HIGH. |
