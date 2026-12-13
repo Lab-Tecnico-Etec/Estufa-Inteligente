@@ -72,7 +72,7 @@ Preencher os campos de resultado somente após executar cada ensaio. Repetir cad
 | T10 | Normalizar sensor após falha | Exibir recuperação e limpar falha de solo | Leitura e tempo de recuperação | Não executado |
 | T11 | Observar LEDs em espera, irrigação e falha | Verde em espera; vermelho em irrigação/falha | Estado e tensão nos pinos | Não executado |
 | T12 | Confirmar estado do buzzer | Deve permanecer sem saída sonora no firmware público atual | Confirmar nível LOW/noTone e registrar se o hardware está conectado | Não executado |
-| T13 | Durante irrigação, atingir simultaneamente limiar úmido e limite temporal | A condição de umidade é avaliada primeiro; deve desligar sem ativar o alarme de tempo nesse ciclo | Registrar umidade calculada, tempo decorrido, mensagem Serial e estado de `alarmeBomba` | Não executado |
+| T13 | Durante irrigação, atingir simultaneamente limiar úmido e limite temporal | O timeout é avaliado primeiro; deve ativar `alarmeBomba` e desligar a bomba por tempo máximo | Registrar umidade calculada, tempo decorrido, mensagem Serial e estado de `alarmeBomba` | Não executado |
 | T14 | Recuperar DHT11 após uma leitura NaN | Exibir mensagem de normalização e voltar a mostrar dados ambientais válidos | Registrar sequência de falha/recuperação e valores do DHT11 | Não executado |
 
 ## 4. Folha de registro quantitativo
