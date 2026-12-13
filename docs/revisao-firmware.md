@@ -1,7 +1,7 @@
 # Revisão estática do firmware
 
 **Data da revisão inicial:** 12/12/2026  
-**Atualização documental:** 13/12/2026  
+**Atualização documental:** 12/12/2026  
 **Arquivo revisado:** `firmware/estufa_inteligente.ino`  
 **Escopo:** leitura do código-fonte publicado. Não houve compilação nem ensaio físico nesta revisão.
 
