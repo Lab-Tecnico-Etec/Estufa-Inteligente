@@ -12,6 +12,6 @@ Com FFmpeg e FFprobe instalados, execute na raiz do clone:
 .\scripts\gerar-video-sem-audio.ps1 -InputPath "C:\caminho\privado\video-original.mp4"
 ```
 
-O script cria `evidencias/videos/estufa-inteligente-sem-audio.mp4`, preserva o original e falha se o arquivo de saída ainda apresentar qualquer stream de áudio.
+O script cria `evidencias/videos/estufa-inteligente-sem-audio.mp4`, preserva o original, não sobrescreve um destino existente, gera primeiro um temporário, valida a faixa de vídeo e falha se houver qualquer stream de áudio. Também não copia legendas, dados, capítulos ou metadados globais.
 
 Depois de conferir visualmente o vídeo, publique apenas o arquivo derivado. Nunca copie o MP4 original para esta pasta.
