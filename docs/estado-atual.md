@@ -1,6 +1,6 @@
 # Estado atual do projeto
 
-**Atualizado em:** 13/12/2026  
+**Atualizado em:** 12/12/2026  
 **Repositório:** [Lab-Tecnico-Etec/Estufa-Inteligente](https://github.com/Lab-Tecnico-Etec/Estufa-Inteligente)  
 **Branch principal:** `main`
 
@@ -52,8 +52,8 @@ A análise do código identificou:
 3. A porcentagem do solo ainda é impressa mesmo quando a leitura é inválida.
 4. A calibração 800/350 precisa ser associada a medições reais.
 5. A amostragem usa pausas bloqueantes de 10 ms entre amostras.
-6. O limite temporal de 30 s é verificado no ciclo de leitura e pode atrasar; a condição de umidade >=60% é avaliada antes do timeout no mesmo ciclo.
-7. O percentual ainda é impresso mesmo quando a leitura do solo foi classificada como inválida.
+6. O limite temporal nominal de 30 s é verificado no ciclo de leitura, após as leituras dos sensores; portanto, o desligamento pode ocorrer depois desse marco. No mesmo ciclo, a condição de umidade >=60% é avaliada antes do timeout.
+7. O percentual do solo ainda é convertido e impresso mesmo quando a leitura foi classificada como inválida.
 
 O firmware original foi preservado. O script de exportação foi reforçado para gerar arquivo temporário, validar faixa de vídeo, rejeitar áudio, não sobrescrever destinos existentes e não copiar legendas, dados, capítulos ou metadados globais. A revisão do script foi estática; o procedimento FFmpeg/FFprobe foi exercitado com um vídeo sintético com áudio: a saída H.264 foi gerada e a verificação confirmou ausência de stream de áudio. Esse teste valida o pipeline de remoção, não processa nem valida o vídeo original da equipe. Não foram declarados testes de compilação, bancada ou Proteus nesta atualização.
 
