@@ -62,12 +62,12 @@ Preencher os campos de resultado somente após executar cada ensaio. Repetir cad
 | T04 | Manter condição entre 30% e 60% | Manter estado anterior (histerese) | Média A0, %, estado do relé | Não executado |
 | T05 | Simular leitura de solo <= 5 | Declarar falha e desligar bomba se ativa | Média A0, estado do relé, sinalização | Não executado |
 | T06 | Simular leitura de solo >= 1018 | Declarar falha e desligar bomba se ativa | Média A0, estado do relé, sinalização | Não executado |
-| T07 | Provocar falha/desconexão do DHT11 | Sinalizar falha e omitir dados ambientais | Mensagens seriais, LEDs e buzzer | Não executado |
+| T07 | Provocar falha/desconexão do DHT11 | Sinalizar falha e omitir dados ambientais | Mensagens seriais e LEDs (buzzer desativado) | Não executado |
 | T08 | Manter irrigação sem atingir 60% | Desligar ao atingir 30.000 ms e alarmar | Duração real do acionamento | Não executado |
 | T09 | Após desligamento, manter solo seco | Não reiniciar antes de 60.000 ms | Tempo entre desligamento e novo acionamento | Não executado |
 | T10 | Normalizar sensor após falha | Exibir recuperação e limpar falha de solo | Leitura e tempo de recuperação | Não executado |
 | T11 | Observar LEDs em espera, irrigação e falha | Verde em espera; vermelho em irrigação/falha | Estado e tensão nos pinos | Não executado |
-| T12 | Observar buzzer em condição normal e falha | Silencioso sem falha; alternância de tons em falha | Frequências/intervalo observados | Não executado |
+| T12 | Confirmar estado do buzzer | Deve permanecer sem saída sonora no firmware público atual | Confirmar nível LOW/noTone e registrar se o hardware está conectado | Não executado |
 
 ## 4. Folha de registro quantitativo
 
@@ -100,7 +100,7 @@ Para montar uma simulação reproduzível:
 2. Representar o sensor de solo por uma fonte analógica ajustável ligada a A0. Testar valores representativos de 800, 350 e os limites de falha 5/1018.
 3. Representar o DHT11 apenas se o modelo/simulador disponível suportar o componente e a biblioteca utilizada. Caso contrário, registrar explicitamente a limitação; não substituir silenciosamente por um sensor diferente.
 4. Representar o relé em D7 com lógica ativa em LOW e uma carga indicadora de baixa tensão. Não simular conexão de rede elétrica.
-5. Representar LEDs em D5/D6 e buzzer em D4, respeitando resistores e limites elétricos.
+5. Representar LEDs em D5/D6. O buzzer em D4 deve permanecer sem acionamento conforme o firmware atual.
 6. Executar os cenários T01–T12 que forem suportados pelo modelo.
 7. Salvar o projeto Proteus, versão do software, modelos utilizados, arquivo HEX/firmware, capturas de tela e logs em `docs/proteus/` ou `evidencias/proteus/`.
 8. Comparar a saída simulada com o comportamento esperado, anotando os cenários não suportados.
