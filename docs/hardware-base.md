@@ -56,7 +56,7 @@ A linha tracejada entre relé e bomba representa apenas a função indicada pelo
 - Conversão calibrada: leitura 800 representa 0% (seco) e 350 representa 100% (úmido), limitada entre 0 e 100%.
 - Início da irrigação: umidade calculada menor ou igual a 30%.
 - Fim por umidade: umidade calculada maior ou igual a 60%.
-- Tempo máximo de acionamento da bomba: 30.000 ms.
+- Limite nominal de acionamento da bomba: 30.000 ms; a verificação ocorre no ciclo de leitura após as leituras dos sensores, não sendo um corte temporal rígido.
 - Intervalo de segurança após desligamento: 60.000 ms.
 - Falha do sensor de solo: leitura média menor/igual a 5 ou maior/igual a 1.018.
 - Falha do DHT11: leitura de temperatura ou umidade inválida (NaN).
