@@ -1,6 +1,7 @@
 # Revisão estática do firmware
 
-**Data:** 12/12/2026  
+**Data da revisão inicial:** 12/12/2026  
+**Atualização documental:** 13/12/2026  
 **Arquivo revisado:** `firmware/estufa_inteligente.ino`  
 **Escopo:** leitura do código-fonte publicado. Não houve compilação nem ensaio físico nesta revisão.
 
@@ -42,6 +43,14 @@ Os pontos 800 (seco) e 350 (úmido) são constantes no código. A porcentagem re
 
 **Ação necessária:** registrar como esses valores foram obtidos e em quais condições. Não tratar os percentuais como uma medição universal sem calibração física.
 
+### 6. A rotina de amostragem contém pausas bloqueantes
+
+**Evidência no código:** `lerSolo()` executa dez chamadas a `analogRead()` e aplica `delay(10)` entre elas.
+
+**Efeito:** a coleta ocupa aproximadamente 100 ms por ciclo, além do tempo das próprias leituras. Durante esse trecho, o `loop()` não executa outras tarefas. O controle da sirene também fica temporariamente sem atualização durante a amostragem.
+
+**Decisão necessária:** para o protótipo atual, confirmar se essa latência é aceitável. Uma futura implementação não bloqueante deve ser tratada como melhoria separada e testada para não alterar os tempos de controle.
+
 ### 5. Alimentação e estágio de potência não estão definidos pelo firmware
 
 O código controla um módulo relé pelo pino D7, ativo em LOW. Ele não informa tensão/corrente da bomba, fonte externa, bornes do relé, isolamento ou proteção elétrica.
@@ -72,8 +81,9 @@ Registrar para cada teste: data, responsável, montagem, condição inicial, val
 3. Corrigir a indicação serial de leitura de solo inválida, se aprovado.
 4. Calibrar o sensor na montagem real e registrar dados.
 5. Confirmar a parte elétrica e atualizar o diagrama a partir da montagem.
-6. Executar a matriz de testes e anexar resultados reais.
-7. Somente então avaliar uma versão revisada do firmware.
+6. Avaliar se a amostragem bloqueante é aceitável para a demonstração.
+7. Executar a matriz de testes e anexar resultados reais.
+8. Somente então avaliar uma versão revisada do firmware.
 
 ## Limitações
 
