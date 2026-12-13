@@ -22,7 +22,11 @@ if (-not (Test-Path -LiteralPath $InputPath -PathType Leaf)) {
 
 $InputFull = (Resolve-Path -LiteralPath $InputPath).Path
 $OutputFull = [IO.Path]::GetFullPath($OutputPath)
+if ([IO.Path]::GetExtension($OutputFull) -ine ".mp4") {
+    throw "O arquivo de saída precisa usar a extensão .mp4."
+}
 $OutputDir = Split-Path -Parent $OutputFull
+$OriginalHashBefore = (Get-FileHash -LiteralPath $InputFull -Algorithm SHA256).Hash
 
 if ([string]::Equals($InputFull, $OutputFull, [StringComparison]::OrdinalIgnoreCase)) {
     throw "A saída não pode sobrescrever o original."
@@ -65,7 +69,11 @@ try {
     }
 
     # Só publica o nome final depois de todas as verificações passarem.
-    Move-Item -LiteralPath $TempOutput -Destination $OutputFull
+    if ((Get-FileHash -LiteralPath $InputFull -Algorithm SHA256).Hash -ne $OriginalHashBefore) {
+        throw "O arquivo original mudou durante o processamento; saída descartada."
+    }
+    # File.Move falha se outro arquivo surgir no destino após a checagem inicial.
+    [IO.File]::Move($TempOutput, $OutputFull)
     Write-Host "Vídeo sem áudio gerado e verificado:"
     Write-Host $OutputFull
     Write-Host $VideoStreams
