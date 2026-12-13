@@ -17,9 +17,9 @@
 
 ## D02 — Falha do DHT11
 
-**Comportamento atual:** falha do DHT11 aciona sinalização sonora/visual e omite os dados ambientais, mas não bloqueia a irrigação automática.
+**Comportamento atual:** falha do DHT11 aciona sinalização visual e serial e omite os dados ambientais. O buzzer está silenciado no firmware público atual. A falha não bloqueia a irrigação automática.
 
-- [ ] A — DHT11 é telemetria; a irrigação continua se o sensor de solo estiver válido.
+- [ ] A — DHT11 é telemetria; a irrigação continua se o sensor de solo estiver válido (comportamento atual).
 - [ ] B — Qualquer falha DHT11 também bloqueia a irrigação.
 - [ ] C — Outra política (descrever abaixo).
 
