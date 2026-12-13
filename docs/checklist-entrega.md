@@ -1,6 +1,6 @@
 # Checklist de entrega e critérios de aceite
 
-**Atualizado em:** 13/12/2026  
+**Atualizado em:** 12/12/2026  
 **Branch de referência:** `main`
 
 Este checklist separa apresentação pública, validação técnica e prontidão de release. Só marque um item como concluído quando houver arquivo, registro ou evidência verificável no repositório.
