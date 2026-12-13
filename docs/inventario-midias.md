@@ -2,9 +2,9 @@
 
 ## Pacote recebido
 
-O pacote recebido contém sete fotografias JPEG e o vídeo original MP4. Os nomes originais foram preservados. Os oito arquivos foram conferidos e publicados no repositório.
+O pacote original recebido pela equipe continha sete fotografias JPEG e um vídeo MP4. As sete fotos permanecem publicadas. O vídeo original foi removido da branch pública porque contém vozes de terceiros.
 
-### Fotografias
+### Fotografias publicadas
 
 - `WhatsApp Image 2026-12-03 at 18.39.18 (1).jpeg`
 - `WhatsApp Image 2026-12-03 at 18.39.18.jpeg`
@@ -14,7 +14,18 @@ O pacote recebido contém sete fotografias JPEG e o vídeo original MP4. Os nome
 - `WhatsApp Image 2026-12-03 at 21.48.04 (1).jpeg`
 - `WhatsApp Image 2026-12-03 at 21.48.04.jpeg`
 
-#### Identificação visual preliminar (ordem dos arquivos)
+Todas estão em [`evidencias/fotos/`](../evidencias/fotos/).
+
+## Vídeo e privacidade
+
+- **Arquivo original:** recebido e analisado anteriormente; removido da branch pública `main` porque contém vozes de terceiros.
+- **Guarda do original:** deve permanecer em armazenamento privado controlado pela equipe. Não republicar o arquivo original.
+- **Derivado público:** ainda não gerado nem publicado.
+- **Requisito obrigatório:** a versão de apresentação deve ser exportada sem faixa de áudio (sem stream de áudio, não apenas volume reduzido) e verificada antes do upload.
+- **Procedimento:** usar `scripts/gerar-video-sem-audio.ps1` com uma cópia privada do MP4 original. O script preserva o original e usa FFmpeg/FFprobe para remover e verificar a faixa de áudio.
+- **Destino após validação:** `evidencias/videos/`.
+
+## Identificação visual preliminar das fotografias
 
 | Arquivo | O que é possível observar |
 |---|---|
@@ -26,42 +37,14 @@ O pacote recebido contém sete fotografias JPEG e o vídeo original MP4. Os nome
 | `WhatsApp Image 2026-12-03 at 21.48.04 (1).jpeg` | Detalhe da protoboard, jumpers e componentes de sinalização. |
 | `WhatsApp Image 2026-12-03 at 21.48.04.jpeg` | Detalhe da placa Arduino UNO, protoboard e ligações. |
 
-As legendas acima descrevem apenas o conteúdo visual. Não afirmam que uma fotografia específica comprova acionamento da bomba, calibração ou resultado quantitativo.
+As legendas descrevem apenas o conteúdo visual; não comprovam acionamento da bomba, calibração ou resultados quantitativos.
 
-## Vídeo
+## Leitura visual e limites
 
-- Original: removido da branch pública `main` porque contém vozes de terceiros. A equipe deve manter o original em armazenamento privado.
-- Versão pública: ainda pendente de edição e publicação sem faixa de áudio.
-- **Tratamento de áudio / privacidade:** a gravação contém áudio de outras pessoas. Para a versão pública de apresentação, publicar uma cópia sem faixa de áudio (silenciada), evitando expor vozes de terceiros. Manter o MP4 original preservado como evidência restrita à equipe; não o usar como versão pública enquanto contiver essas vozes.
+As fotos mostram a maquete, a montagem em protoboard, uma placa Arduino UNO conectada por USB, jumpers, dois LEDs e um componente visualmente compatível com buzzer. Um módulo auxiliar aparece ligado por fios, mas seu modelo e função não podem ser confirmados somente pela imagem.
 
-## Leitura visual das fotografias
-
-A inspeção das sete fotografias permite registrar:
-
-- Maquete física da estufa, com estrutura em formato de abrigo e representação interna do cultivo.
-- Montagem eletrônica em protoboard.
-- Placa Arduino UNO conectada por USB.
-- Jumpers e componentes discretos na protoboard.
-- Dois LEDs visíveis (um verde e um vermelho) e um componente sonoro circular compatível visualmente com buzzer.
-- Uma pequena placa/módulo auxiliar aparece conectada por fios; o modelo e a função não podem ser confirmados apenas pela foto.
-
-As fotografias não permitem seguir com segurança cada fio nem identificar com certeza os modelos, tensões, alimentação e bornes do relé. O diagrama em `hardware-base.md` continua derivado do firmware, e não de uma reconstrução presumida das fotos.
+Não é possível determinar com segurança todas as conexões, tensões, alimentação, modelos de módulos ou bornes do relé pelas fotografias.
 
 ## Resultado funcional informado
 
-A equipe informou que o projeto funcionou perfeitamente. As fotos e o vídeo documentam a montagem e a demonstração, mas não substituem medições, logs ou um protocolo quantitativo de testes.
-
-## Situação de publicação
-
-- [x] ZIP recebido e conferido (7 fotos + vídeo original).
-- [x] Sete fotografias JPEG publicadas em `evidencias/fotos/`.
-- [x] MP4 original removido do repositório público por privacidade.
-- [ ] Publicar a cópia sem áudio como versão pública de apresentação.
-- [x] Remover o MP4 original da branch pública para impedir a exposição das vozes de terceiros.
-- [x] Definir o áudio original como material privado da equipe.
-
-A publicação foi conferida na árvore da branch `main` (commit `f95f3d32c29dc8ff33bce176dde16afa9fb6e336`): sete JPEGs em `evidencias/fotos/` e um MP4 original em `evidencias/videos/`. A galeria do README referencia os sete arquivos.
-
-## Legendas
-
-As legendas finais devem ser adicionadas após confirmação da equipe sobre o que cada registro demonstra (montagem, teste, simulação ou apresentação). Não atribuir datas de teste ou resultados que não estejam comprovados pelos arquivos.
+A equipe relatou que o protótipo funcionou perfeitamente. Esse registro é uma declaração da equipe e não uma validação independente. Não há dados numéricos de ensaio anexados neste inventário.
