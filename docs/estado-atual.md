@@ -76,3 +76,8 @@ O [checklist de entrega](checklist-entrega.md) separa critérios de apresentaç�
 ## Critério para considerar a entrega concluída
 
 A apresentação pública só estará concluída quando o vídeo silenciado estiver publicado e conferido. A validação técnica só poderá ser encerrada com dados reais de ensaio, identificação elétrica e decisões aprovadas pela equipe. Não marcar itens como concluídos sem evidência verificável.
+
+
+### Correção do publicador de mídias — 13/12/2026
+
+Foi identificada uma corrupção estrutural no arquivo `scripts/publicar-midias.ps1`: um trecho de filtro MP4 estava truncado e parte do fluxo de publicação aparecia duplicada. O script foi reescrito integralmente, com filtros de extensão corrigidos, rejeição de nomes duplicados, validação FFprobe de vídeo e ausência de áudio, proteção contra sobrescrita por hash, verificação de branch/remoto/árvore de trabalho e atualização controlada da galeria. A inspeção textual confirmou a remoção do trecho corrompido e a existência de um único bloco `finally`. **A execução real do script PowerShell continua pendente**, pois o ambiente atual não disponibiliza PowerShell; não declarar publicação de mídias validada até executar em clone limpo.
